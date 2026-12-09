@@ -97,18 +97,42 @@
             background: #FFFFFF;
             border: 1px solid #E5E7EB;
             border-radius: 1.25rem;
-            padding: 1.5rem;
-            transition: all 0.25s ease;
+            padding: 1.75rem 1.25rem;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             overflow-x: auto;
+            cursor: zoom-in;
         }
         .mermaid-wrapper:hover {
             border-color: #1D6F63;
-            box-shadow: 0 12px 28px -8px rgba(29, 111, 99, 0.12);
+            box-shadow: 0 14px 32px -8px rgba(29, 111, 99, 0.14);
+            transform: translateY(-2px);
         }
         .mermaid {
             display: flex;
             justify-content: center;
-            min-height: 180px;
+            align-items: center;
+            min-height: 200px;
+        }
+        .mermaid svg {
+            max-width: 100%;
+            height: auto !important;
+        }
+
+        /* 導覽列高亮狀態 */
+        .nav-link.active-nav {
+            background-color: #FFFFFF;
+            color: #0F2922;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(15, 41, 34, 0.06);
+        }
+
+        /* 卡片平滑微互動 */
+        .hover-lift {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px -12px rgba(15, 41, 34, 0.1);
         }
 
         /* 隱藏捲軸但可橫向滑動導覽列 */
@@ -123,55 +147,78 @@
 </head>
 <body class="antialiased selection:bg-limeAccent selection:text-forest-900">
 
-    <!-- 頂部固定導覽列 (參考附件頂部結構與配色) -->
-    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-gray-200/80">
+    <!-- 頂部固定導覽列 (優化單行防折行 + 閱讀進度條 + 行動端抽屜) -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-gray-200/80 transition-all">
+        <!-- 頂部閱讀進度條 -->
+        <div class="w-full h-1 bg-gray-200/60 overflow-hidden">
+            <div id="reading-progress" class="h-full bg-gradient-to-r from-forest-700 via-forest-900 to-limeAccent-dark w-0 transition-all duration-150"></div>
+        </div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
-                <!-- 左側 LOGO 與品牌識別 -->
+            <div class="flex items-center justify-between h-16 sm:h-[74px] gap-3">
+                <!-- 左側 LOGO 與品牌識別 (嚴格防折行) -->
                 <a href="#top" class="flex items-center gap-3 shrink-0 group">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-forest-900 flex items-center justify-center overflow-hidden shadow-sm border border-forest-700/30 p-1">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-forest-900 flex items-center justify-center overflow-hidden shadow-sm border border-forest-700/30 p-1 group-hover:scale-105 transition-transform">
                         <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
                              alt="TONY STUDIO LOGO"
                              onerror="this.src='https://placehold.co/80x80/0F2922/D4F26E?text=TS'"
                              class="w-full h-full object-contain">
                     </div>
-                    <div>
+                    <div class="whitespace-nowrap">
                         <div class="flex items-center gap-2">
                             <span class="font-extrabold text-base sm:text-lg tracking-tight text-forest-900">TONY STUDIO</span>
-                            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-forest-100 text-forest-700">
+                            <span class="hidden 2xl:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-forest-100 text-forest-700">
                                 2027-2030 白皮書 v1.0
                             </span>
                         </div>
                         <p class="text-[11px] text-gray-500 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            Human Insight, AI Amplified.
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                            <span>Human Insight, AI Amplified.</span>
                         </p>
                     </div>
                 </a>
 
-                <!-- 中間章節快速導覽 -->
-                <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-gray-600">
-                    <a href="#sec-01" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">01 研究證據</a>
-                    <a href="#sec-02" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">02 問題發現</a>
-                    <a href="#sec-03" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">03 三點決策</a>
-                    <a href="#sec-04" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">04 有限與無限</a>
-                    <a href="#sec-05" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">05 工作轉型</a>
-                    <a href="#sec-06" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">06-08 代理與GEO</a>
-                    <a href="#sec-10" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">10 90天藍圖</a>
-                    <a href="#sec-author" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">關於 TONY 顧問</a>
+                <!-- 中間章節快速導覽 (單行膠囊群組，絕不折行) -->
+                <nav id="desktop-nav" class="hidden xl:flex items-center gap-1 bg-sand/60 p-1 rounded-full border border-gray-200/60 text-[13px] font-medium text-gray-600">
+                    <a href="#sec-01" data-target="sec-01" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full hover:text-forest-900 transition">01 證據</a>
+                    <a href="#sec-02" data-target="sec-02" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full hover:text-forest-900 transition">02 問題發現</a>
+                    <a href="#sec-03" data-target="sec-03" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full hover:text-forest-900 transition">03 三點決策</a>
+                    <a href="#sec-04" data-target="sec-04" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full hover:text-forest-900 transition">04 有限與無限</a>
+                    <a href="#sec-05" data-target="sec-05" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full hover:text-forest-900 transition">05 成熟度</a>
+                    <a href="#sec-06" data-target="sec-06" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full hover:text-forest-900 transition">06-08 代理與GEO</a>
+                    <a href="#sec-09" data-target="sec-09" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full hover:text-forest-900 transition">09-10 90天藍圖</a>
+                    <a href="#sec-author" data-target="sec-author" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full hover:text-forest-900 transition">TONY 顧問</a>
                 </nav>
 
-                <!-- 右側功能按鈕 (參考附件右上膠囊按鈕風格) -->
-                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                    <button onclick="openQuoteModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+                <!-- 右側功能按鈕 (單行防折行 + 手機版選單鈕) -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="openQuoteModal()" class="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/90 hover:bg-amber-100 hover:shadow-xs transition">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
                         <span>TONY 金句庫</span>
                     </button>
-                    <button onclick="openSimulatorModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-900 text-white hover:bg-forest-800 transition shadow-sm">
-                        <i data-lucide="sliders" class="w-4 h-4 text-limeAccent"></i>
-                        <span>互動診斷與試算</span>
+                    <button onclick="openSimulatorModal()" class="inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-full text-xs font-bold bg-forest-900 text-white hover:bg-forest-800 transition shadow-sm">
+                        <i data-lucide="sliders" class="w-3.5 h-3.5 text-limeAccent shrink-0"></i>
+                        <span>互動診斷試算</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-xl bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition" aria-label="開啟章節選單">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
+            </div>
+        </div>
+
+        <!-- 平板/手機版水平滑動快速導覽列 -->
+        <div id="mobile-nav-drawer" class="hidden xl:hidden bg-white border-t border-gray-200/80 px-4 py-3 shadow-lg">
+            <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <a href="#sec-01" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-cream text-gray-800 hover:bg-forest-100">01 研究證據</a>
+                <a href="#sec-02" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-cream text-gray-800 hover:bg-forest-100">02 問題發現</a>
+                <a href="#sec-03" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-cream text-gray-800 hover:bg-forest-100">03 三點決策</a>
+                <a href="#sec-04" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-cream text-gray-800 hover:bg-forest-100">04 有限與無限</a>
+                <a href="#sec-05" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-cream text-gray-800 hover:bg-forest-100">05 工作轉型</a>
+                <a href="#sec-06" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-cream text-gray-800 hover:bg-forest-100">06-08 代理與GEO</a>
+                <a href="#sec-09" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-cream text-gray-800 hover:bg-forest-100">09-10 90天藍圖</a>
+                <a href="#sec-author" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-forest-900 text-limeAccent">關於 TONY 顧問</a>
+                <button onclick="toggleMobileMenu(); openQuoteModal();" class="sm:hidden px-3 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">✨ TONY 金句庫</button>
             </div>
         </div>
     </header>
@@ -305,15 +352,15 @@
                     <div>
                         <span class="text-xs font-bold tracking-wider text-forest-700 uppercase">FIGURE 01 • CONCEPTUAL FRAMEWORK</span>
                         <h3 class="text-xl font-bold text-gray-900 mt-1">圖 1｜四大思想主軸（概念架構，非統計數據）</h3>
-                        <p class="text-sm text-gray-500 mt-0.5">以人的洞察為起點，透過 AI 放大思考、創造與行動的能力（點擊右上角可全螢幕放大檢視）</p>
+                        <p class="text-sm text-gray-500 mt-0.5">以人的洞察為起點，透過 AI 放大思考、創造與行動的能力（點擊圖表或按鈕可全螢幕放大）</p>
                     </div>
-                    <button onclick="openMermaidZoom('mermaid-hero-axes', '圖 1｜四大思想主軸（概念架構）')" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest-100 text-forest-800 hover:bg-forest-700 hover:text-white font-semibold text-xs transition">
+                    <button onclick="openMermaidZoom('mermaid-hero-axes', '圖 1｜四大思想主軸（概念架構）')" class="self-start sm:self-center inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 rounded-xl bg-forest-100 text-forest-800 hover:bg-forest-700 hover:text-white font-semibold text-xs transition">
                         <i data-lucide="zoom-in" class="w-4 h-4"></i>
                         <span>放大檢視流程圖</span>
                     </button>
                 </div>
 
-                <div class="mermaid-wrapper" id="mermaid-hero-axes">
+                <div class="mermaid-wrapper" id="mermaid-hero-axes" onclick="openMermaidZoom('mermaid-hero-axes', '圖 1｜四大思想主軸（概念架構）')" title="點擊全螢幕放大檢視">
                     <div class="mermaid">
 flowchart LR
     A["<b>1. 問題</b><br/>重新理解工作<br/><small>從最痛的地方發現根因</small>"] --> B["<b>2. 價值</b><br/>重新定義成果<br/><small>有限遊戲支撐無限賽局</small>"]
@@ -432,7 +479,7 @@ flowchart LR
             </div>
 
             <!-- 圖3：雙層問題診斷流程 Mermaid -->
-            <div class="mermaid-wrapper mb-10" id="mermaid-problem-flow">
+            <div class="mermaid-wrapper mb-10" id="mermaid-problem-flow" onclick="openMermaidZoom('mermaid-problem-flow', '圖 3｜雙層問題診斷流程（概念架構）')" title="點擊全螢幕放大檢視">
                 <div class="mermaid">
 flowchart LR
     S1["<b>階段一：經營盤點</b><br/>產・銷・人・發・財<br/><small>鎖定經營面最痛的入口</small>"] --> S2["<b>階段二：現場診斷</b><br/>人・機・料・法・環<br/><small>追查知識與作業真實根因</small>"]
@@ -700,7 +747,7 @@ flowchart LR
                                 <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> 放大圖表
                             </button>
                         </div>
-                        <div class="mermaid-wrapper" id="mermaid-finite-infinite">
+                        <div class="mermaid-wrapper" id="mermaid-finite-infinite" onclick="openMermaidZoom('mermaid-finite-infinite', '圖 5｜短期成果轉化為長期能力')" title="點擊全螢幕放大檢視">
                             <div class="mermaid">
 flowchart LR
     F["<b>有限遊戲</b><br/>完成單一任務"] --> R["<b>資源釋放</b><br/>扣除審核後之淨工時"]
@@ -778,7 +825,7 @@ flowchart LR
             </div>
 
             <!-- 圖6：TONY AI Work Maturity Model Mermaid -->
-            <div class="mermaid-wrapper mb-8" id="mermaid-maturity">
+            <div class="mermaid-wrapper mb-8" id="mermaid-maturity" onclick="openMermaidZoom('mermaid-maturity', '圖 6｜TONY AI Work Maturity Model')" title="點擊全螢幕放大檢視">
                 <div class="mermaid">
 flowchart LR
     L1["<b>L1 Chat</b><br/>探索與問答<br/><small>個人即時靈感與草稿</small>"] --> L2["<b>L2 Prompt</b><br/>任務指令<br/><small>結構化輸入與可重複性</small>"]
@@ -1074,7 +1121,7 @@ flowchart LR
                         <p class="text-xs text-gray-500 mb-4">內部工作代理與外部消費代理並非同一系統；品牌知識治理是兩者共同基礎，但內外資料必須嚴格區隔。</p>
                     </div>
 
-                    <div class="mermaid-wrapper" id="mermaid-dual-engine">
+                    <div class="mermaid-wrapper" id="mermaid-dual-engine" onclick="openMermaidZoom('mermaid-dual-engine', '圖 11｜內外雙引擎整合架構')" title="點擊全螢幕放大檢視">
                         <div class="mermaid">
 flowchart TB
     G["<b>問題治理基石</b><br/>痛點 / 終點 / 底線"] --> IN["<b>內部引擎：工作轉型</b><br/>Skill 與受治理 Agent<br/><small>提升流程品質與淨工時釋放</small>"]
@@ -1191,7 +1238,7 @@ flowchart TB
                 </div>
 
                 <!-- 圖12 Mermaid -->
-                <div class="mermaid-wrapper mb-8 bg-white" id="mermaid-roadmap">
+                <div class="mermaid-wrapper mb-8 bg-white" id="mermaid-roadmap" onclick="openMermaidZoom('mermaid-roadmap', '圖 12｜九十天行動路徑')" title="點擊全螢幕放大檢視">
                     <div class="mermaid">
 flowchart LR
     D30["<b>01 - 30 天</b><br/>診斷與基線<br/><small>場景清單 / 品牌健檢 / 資料盤點</small>"] --> D60["<b>31 - 60 天</b><br/>知識與實驗<br/><small>品牌 SSOT / 核准 FAQ / 試行 Skill</small>"]
@@ -1207,14 +1254,23 @@ flowchart LR
     style DEC fill:#D4F26E,stroke:#0F2922,color:#0F2922
                     </div>
                 </div>
+    <!-- 右下角浮動工具群組 (精簡設計 + 回到頂部按鈕) -->
+    <div class="fixed bottom-5 right-5 z-30 flex items-center gap-2.5">
+        <a href="#top" id="back-to-top-btn" class="hidden w-11 h-11 rounded-full bg-white text-forest-900 border border-gray-200 shadow-lg hover:bg-cream items-center justify-center transition" title="回到頂部">
+                    style D30 fill:#E2F1EE,stroke:#1D6F63,color:#0F2922
+                    style D60 fill:#1D6F63,stroke:#0F2922,color:#FFFFFF
+                    style D90 fill:#0F2922,stroke:#D4F26E,stroke-width:2px,color:#D4F26E
+                    style DEC fill:#D4F26E,stroke:#0F2922,color:#0F2922
+                    </div>
+                </div>
 
-                <!-- 三階段細節卡片 -->
+                <!-- 三階段必交成果與通過條件 -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
                     <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
-                        <div class="text-xs font-bold text-limeAccent">PHASE 01 • 第 1 - 30 天</div>
-                        <h4 class="text-lg font-bold mt-1">診斷與基線建立</h4>
-                        <p class="text-xs text-gray-300 mt-3"><strong class="text-white">必交成果：</strong>場景清單、品牌 AI 健檢報告、內部資料盤點</p>
-                        <p class="text-xs text-limeAccent mt-2"><strong>通過條件：</strong>明確問題負責人、量化基線與紅線底線</p>
+                        <div class="text-xs font-bold text-limeAccent">PHASE 01 • 第 01 - 30 天</div>
+                        <h4 class="text-lg font-bold mt-1">診斷與建立基線</h4>
+                        <p class="text-xs text-gray-300 mt-3"><strong class="text-white">必交成果：</strong>痛點場景清單、品牌 AI 健檢報告、資料權限盤點</p>
+                        <p class="text-xs text-limeAccent mt-2"><strong>通過條件：</strong>明確定義問題負責人、基線指標與風險底線</p>
                     </div>
                     <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
                         <div class="text-xs font-bold text-limeAccent">PHASE 02 • 第 31 - 60 天</div>
@@ -1483,22 +1539,27 @@ flowchart LR
         </div>
     </footer>
 
-    <!-- 右下角浮動助理按鈕 (還原附件右下角 TONY 老師 AI 助理膠囊) -->
-    <button onclick="openSimulatorModal()" class="fixed bottom-5 right-5 z-30 flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-forest-950 text-white shadow-2xl border border-forest-700/60 hover:scale-105 transition">
-        <div class="w-9 h-9 rounded-full bg-forest-800 flex items-center justify-center overflow-hidden p-1 border border-limeAccent/40">
-            <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
-                 alt="TONY AI"
-                 onerror="this.src='https://placehold.co/60x60/0F2922/D4F26E?text=TONY'"
-                 class="w-full h-full object-contain">
-        </div>
-        <div class="text-left">
-            <div class="text-xs font-extrabold text-white leading-tight">TONY 策略診斷工具</div>
-            <div class="text-[10px] text-limeAccent flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-limeAccent animate-ping"></span>
-                點擊進行三點評估與 ROI 試算
+    <!-- 右下角浮動工具群組 (回到頂部 + TONY 策略診斷工具) -->
+    <div class="fixed bottom-5 right-5 z-30 flex items-center gap-2.5">
+        <a href="#top" id="back-to-top-btn" class="hidden w-11 h-11 rounded-full bg-white text-forest-900 border border-gray-200 shadow-lg hover:bg-cream items-center justify-center transition" title="回到頂部">
+            <i data-lucide="arrow-up" class="w-5 h-5"></i>
+        </a>
+        <button onclick="openSimulatorModal()" class="flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-forest-950 text-white shadow-2xl border border-forest-700/60 hover:scale-105 transition">
+            <div class="w-9 h-9 rounded-full bg-forest-800 flex items-center justify-center overflow-hidden p-1 border border-limeAccent/40 shrink-0">
+                <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+                     alt="TONY AI"
+                     onerror="this.src='https://placehold.co/60x60/0F2922/D4F26E?text=TONY'"
+                     class="w-full h-full object-contain">
             </div>
-        </div>
-    </button>
+            <div class="text-left whitespace-nowrap">
+                <div class="text-xs font-extrabold text-white leading-tight">TONY 策略診斷工具</div>
+                <div class="text-[10px] text-limeAccent flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-limeAccent animate-ping"></span>
+                    點擊進行三點評估與 ROI 試算
+                </div>
+            </div>
+        </button>
+    </div>
 
     <!-- =====================================================================
          MODAL 1: Mermaid 流程圖全螢幕放大與縮放檢視器
@@ -1619,13 +1680,13 @@ flowchart LR
          JAVASCRIPT 邏輯：圖表、Mermaid 初始化、互動診斷與試算
     ====================================================================== -->
     <script>
-        // 1. 初始化 Mermaid
+        // 1. 初始化 Mermaid (提升預設字級與間距清晰度)
         mermaid.initialize({
             startOnLoad: true,
             theme: 'base',
             themeVariables: {
                 fontFamily: '"Inter", "Noto Sans TC", sans-serif',
-                fontSize: '14px',
+                fontSize: '15px',
                 primaryColor: '#E2F1EE',
                 primaryTextColor: '#0F2922',
                 primaryBorderColor: '#1D6F63',
@@ -1635,7 +1696,9 @@ flowchart LR
             },
             flowchart: {
                 curve: 'basis',
-                padding: 18,
+                nodeSpacing: 45,
+                rankSpacing: 55,
+                padding: 20,
                 useMaxWidth: true
             }
         });
@@ -1643,51 +1706,95 @@ flowchart LR
         // 2. 初始化 Lucide Icons
         lucide.createIcons();
 
-        // 3. 雙層問題診斷互動資料 (第4頁：產銷人發財 × 人機料法環)
+        // 2.5 導覽列 UX 增強：手機選單開關、閱讀進度條與 ScrollSpy
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+            const bar = document.getElementById('reading-progress');
+            if (bar) bar.style.width = `${progress}%`;
+
+            // 回到頂部按鈕顯示控制
+            const topBtn = document.getElementById('back-to-top-btn');
+            if (topBtn) {
+                if (scrollTop > 500) {
+                    topBtn.classList.remove('hidden');
+                    topBtn.classList.add('flex');
+                } else {
+                    topBtn.classList.add('hidden');
+                    topBtn.classList.remove('flex');
+                }
+            }
+
+            // ScrollSpy 高亮目前閱讀章節
+            const sections = ['sec-01', 'sec-02', 'sec-03', 'sec-04', 'sec-05', 'sec-06', 'sec-09', 'sec-author'];
+            let currentId = '';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= 160) {
+                    currentId = id;
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.target === currentId) {
+                    link.classList.add('active-nav');
+                } else {
+                    link.classList.remove('active-nav');
+                }
+            });
+        }, { passive: true });
+
+        // 3. 雙層問題診斷互動矩陣資料 (產銷人發財 × 人機料法環)
         const diagnosisData = {
             prod: {
                 title: '產｜生產與營運面向',
                 question: '核心經營追問：交期、品質、供應或產能是否失衡？',
-                wwh: 'What: 紀錄延遲交期或不良率數據 → Why: 追查排程與資訊斷點 → How: 比較流程重整與預測排程方案',
+                wwh: 'What: 紀錄延遲訂單與不良率 → Why: 找出瓶頸工序與資訊斷點 → How: 優先標準化作業規則再評估 AI 排程或異常預警',
                 factors: [
-                    { tag: '人 (角色能力)', desc: '生管與現場人員對異常交期的應變經驗是否過度依賴資深老師傅？' },
-                    { tag: '機 (設備系統)', desc: 'ERP 與現場機台數據是否即時連通，抑或仍靠人工抄寫？' },
-                    { tag: '料 (物料與資料)', desc: 'BOM 表、庫存與供應商交期資料是否準確且具備單一事實來源？' },
-                    { tag: '法 (流程規則)', desc: '緊急插單與品質異常是否有明確的標準處置規則？' },
-                    { tag: '環 (情境環境)', desc: '季節性波動或供應鏈斷鏈風險是否納入預警情境？' }
+                    { tag: '人 (角色能力)', desc: '現場主管與排程人員是否過度依賴個人經驗處理急單與調度？' },
+                    { tag: '機 (設備系統)', desc: 'ERP / MES 系統是否分散，導致產能與庫存狀態無法即時同步？' },
+                    { tag: '料 (物料與資料)', desc: 'BOM 表、供應商交期與品質檢驗紀錄是否結構化且可追溯？' },
+                    { tag: '法 (流程規則)', desc: '異常發生時的通報與替代料啟動規則是否明確成文？' },
+                    { tag: '環 (情境環境)', desc: '急單插單頻率與外部供應鏈波動是否已超出原有人工協調負荷？' }
                 ]
             },
             sales: {
                 title: '銷｜行銷與業務面向',
                 question: '核心經營追問：顧客需求、產品定位或成交瓶頸在哪？',
-                wwh: 'What: 盤點詢價回覆時間與轉換漏斗 → Why: 找出溝通斷層 → How: 建立品牌 SSOT 與業務回覆 Skill',
+                wwh: 'What: 盤點詢價回覆時效與成交轉換率 → Why: 釐清是知識分散或定位不清 → How: 建立品牌 SSOT 與業務回覆 Skill',
                 factors: [
-                    { tag: '人 (角色能力)', desc: '業務團隊面對海外或專業詢價時，產品價值闡述能力是否參差不齊？' },
-                    { tag: '機 (設備系統)', desc: 'CRM 與外部 AI 搜尋入口（GEO）是否能正確抓取品牌規格？' },
-                    { tag: '料 (物料與資料)', desc: '產品賣點、FAQ、客戶見證與價格版本是否分散在個人電腦中？' },
-                    { tag: '法 (流程規則)', desc: '報價審核與機密底線（底價/成本隔離）是否有明確控管規則？' },
-                    { tag: '環 (情境環境)', desc: '不同國家市場（如星、日）的購買動機與送禮/自用情境是否已驗證？' }
+                    { tag: '人 (角色能力)', desc: '不同業務回覆客戶的專業度與產品優勢描述是否落差過大？' },
+                    { tag: '機 (設備系統)', desc: 'CRM 與客服對話紀錄是否沉澱為可檢索的知識資產？' },
+                    { tag: '料 (物料與資料)', desc: '產品規格、適用情境、FAQ 與第三方認證是否完整且一致？' },
+                    { tag: '法 (流程規則)', desc: '對外報價底線、機密保護與業務回覆審核規範是否清楚？' },
+                    { tag: '環 (情境環境)', desc: '海外市場與 AI 搜尋入口改變下，AI 是否能正確理解並推薦品牌？' }
                 ]
             },
             hr: {
                 title: '人｜組織與人才面向',
-                question: '核心經營追問：能力缺口、交接或跨部門協作是否造成損失？',
-                wwh: 'What: 統計新人上手週期與返工工時 → Why: 隱性知識未結構化 → How: 將個人經驗封裝為組織 Skill',
+                question: '核心經營追問：能力缺口、交接或協作是否造成損失？',
+                wwh: 'What: 統計重複訓練與跨部門返工工時 → Why: 隱性經驗未轉化為組織標準 → How: 封裝資深專家經驗為 L3 Skill',
                 factors: [
-                    { tag: '人 (角色能力)', desc: '員工是否僅停留在 L1 Chat 個人摸索，缺乏結構化提問與驗收能力？' },
-                    { tag: '機 (設備系統)', desc: '組織內部是否具備安全的 AI 協作與知識檢索環境（Harness）？' },
-                    { tag: '料 (物料與資料)', desc: '過往成功專案與失敗教訓是否沉澱為可檢索的案例庫？' },
-                    { tag: '法 (流程規則)', desc: '工作方法是否有明確的擁有者、版本號、輸入輸出規格與合格標準？' },
-                    { tag: '環 (情境環境)', desc: '組織文化是否鼓勵釋放工時後的深度顧客訪談與創新實驗？' }
+                    { tag: '人 (角色能力)', desc: '關鍵經驗是否只存在少數資深員工腦中，人員異動即造成斷層？' },
+                    { tag: '機 (設備系統)', desc: '團隊是否缺乏共用的知識庫與標準化 AI 協作工作台？' },
+                    { tag: '料 (物料與資料)', desc: '過往成功案例、失敗教訓與 SOP 是否有版本控管與更新機制？' },
+                    { tag: '法 (流程規則)', desc: '新進人員上手與跨部門交接是否有明確的輸入輸出驗收標準？' },
+                    { tag: '環 (情境環境)', desc: '企業文化是否鼓勵員工將省下的工時再投入於高價值顧客互動？' }
                 ]
             },
             rd: {
                 title: '發｜研發與創新面向',
-                question: '核心經營追問：研發重工、市場驗證速度或創新是否不足？',
-                wwh: 'What: 追蹤設計變更次數與上市週期 → Why: 前期需求假設未經市場測試 → How: AI 加速假設生成 + 小規模市場實測',
+                question: '核心經營追問：研發重工、驗證速度或創新不足？',
+                wwh: 'What: 追蹤專案重工比例與市場驗證週期 → Why: 早期需求假設未經真實顧客檢驗 → How: 以 AI 加速假設生成與小規模實驗',
                 factors: [
-                    { tag: '人 (角色能力)', desc: '研發與企劃人員是否能運用 AI 進行跨領域方案探索與專利文獻梳理？' },
-                    { tag: '機 (設備系統)', desc: '模擬測試與原型驗證工具是否能快速迭代？' },
+                    { tag: '人 (角色能力)', desc: '研發與市場團隊是否缺乏共同語言，導致閉門造車？' },
+                    { tag: '機 (設備系統)', desc: '專利文獻、競品規格與測試報告是否具備高效檢索與比對工具？' },
                     { tag: '料 (物料與資料)', desc: '第一線客服回饋與售後維修數據是否有效回流至研發端？' },
                     { tag: '法 (流程規則)', desc: '從概念發想到小規模驗證（MVP）是否有明確的階段停損門檻？' },
                     { tag: '環 (情境環境)', desc: '是否過度依賴歷史統計數據，而忽略消費者真實的使用場景變化？' }
