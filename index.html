@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 代理時代的企業轉型與品牌成長 | TONY STUDIO 戰略白皮書 2027-2030</title>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js 互動圖表 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Mermaid.js 流程圖與架構圖 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#F8F7F4',
+                        sand: '#EFECE6',
+                        forest: {
+                            950: '#091A16',
+                            900: '#0F2922',
+                            800: '#163B32',
+                            700: '#1D6F63',
+                            100: '#E2F1EE',
+                        },
+                        limeAccent: {
+                            DEFAULT: '#D4F26E',
+                            bright: '#BEF264',
+                            dark: '#84CC16',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(15, 41, 34, 0.06)',
+                        'card': '0 4px 20px -2px rgba(15, 41, 34, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8F7F4;
+            color: #111827;
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 模擬附件設計風格的螢光底線強調 */
+        .highlight-underline {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        .highlight-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 4px;
+            width: 100%;
+            height: 12px;
+            background-color: #D4F26E;
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F7F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1D6F63;
+        }
+
+        /* Mermaid 容器樣式與放大懸浮效果 */
+        .mermaid-wrapper {
+            position: relative;
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            transition: all 0.25s ease;
+            overflow-x: auto;
+        }
+        .mermaid-wrapper:hover {
+            border-color: #1D6F63;
+            box-shadow: 0 12px 28px -8px rgba(29, 111, 99, 0.12);
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            min-height: 180px;
+        }
+
+        /* 隱藏捲軸但可橫向滑動導覽列 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-limeAccent selection:text-forest-900">
+
+    <!-- 頂部固定導覽列 (參考附件頂部結構與配色) -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                <!-- 左側 LOGO 與品牌識別 -->
+                <a href="#top" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-forest-900 flex items-center justify-center overflow-hidden shadow-sm border border-forest-700/30 p-1">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+                             alt="TONY STUDIO LOGO"
+                             onerror="this.src='https://placehold.co/80x80/0F2922/D4F26E?text=TS'"
+                             class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-base sm:text-lg tracking-tight text-forest-900">TONY STUDIO</span>
+                            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-forest-100 text-forest-700">
+                                2027-2030 白皮書 v1.0
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-gray-500 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Human Insight, AI Amplified.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- 中間章節快速導覽 -->
+                <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-gray-600">
+                    <a href="#sec-01" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">01 研究證據</a>
+                    <a href="#sec-02" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">02 問題發現</a>
+                    <a href="#sec-03" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">03 三點決策</a>
+                    <a href="#sec-04" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">04 有限與無限</a>
+                    <a href="#sec-05" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">05 工作轉型</a>
+                    <a href="#sec-06" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">06-08 代理與GEO</a>
+                    <a href="#sec-10" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">10 90天藍圖</a>
+                    <a href="#sec-author" class="px-3 py-2 rounded-lg hover:bg-white hover:text-forest-900 transition">關於 TONY 顧問</a>
+                </nav>
+
+                <!-- 右側功能按鈕 (參考附件右上膠囊按鈕風格) -->
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <button onclick="openQuoteModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+                        <span>TONY 金句庫</span>
+                    </button>
+                    <button onclick="openSimulatorModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-900 text-white hover:bg-forest-800 transition shadow-sm">
+                        <i data-lucide="sliders" class="w-4 h-4 text-limeAccent"></i>
+                        <span>互動診斷與試算</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO 區塊 (嚴格還原附件 web 風格設計.jpg 的左文右深色卡片結構) -->
+    <section id="top" class="pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- 左側主視覺文案 -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-100/80 border border-forest-700/20 text-forest-800 text-xs font-bold tracking-wider uppercase">
+                        <span>STRATEGIC WHITE PAPER / 2027-2030</span>
+                        <span class="text-forest-700">•</span>
+                        <span>觀點提出：楊文澤 (TONY老師)</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black text-gray-900 leading-[1.18] tracking-tight">
+                        AI 代理時代的<br>
+                        <span class="highlight-underline">企業轉型與品牌成長</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-bold text-forest-700">
+                        從人工智能到人間智慧 ・ 從問題發現到價值創造 ・ 從品牌溝通到 AI 代理推薦
+                    </p>
+
+                    <p class="text-base text-gray-600 leading-relaxed max-w-2xl">
+                        <strong class="text-gray-900">人工智能是能力，人間智慧才是方向。</strong> 生成式 AI 降低了知識工作與方案探索的成本，卻不會自動解決企業真正的經營問題。企業應以人的洞察為起點，透過 AI 放大行動能力；以有限遊戲的可驗證成果，支撐無限賽局的長期經營。
+                    </p>
+
+                    <!-- 三個 CTA 按鈕 (對應附件左下三顆按鈕設計) -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#sec-01" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest-900 text-white font-semibold text-sm hover:bg-forest-800 transition shadow-sm">
+                            <i data-lucide="book-open" class="w-4 h-4 text-limeAccent"></i>
+                            <span>開始研讀白皮書全章節</span>
+                        </a>
+                        <a href="#sec-10" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest-700 text-white font-semibold text-sm hover:bg-forest-800 transition shadow-sm">
+                            <i data-lucide="rocket" class="w-4 h-4 text-limeAccent"></i>
+                            <span>90天企業行動藍圖</span>
+                        </a>
+                        <button onclick="openMermaidZoom('mermaid-hero-axes', '圖1｜四大思想主軸（概念架構）')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-gray-800 border border-gray-200 font-semibold text-sm hover:bg-gray-50 transition shadow-sm">
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-forest-700"></i>
+                            <span>檢視四大思想主軸圖</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-2 text-xs text-gray-500 flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <span>版本：v1.0 | 2026年12月9日</span>
+                        <span>•</span>
+                        <span>定位：企業策略、品牌經營與 AI 工作轉型觀點白皮書</span>
+                    </div>
+                </div>
+
+                <!-- 右側深色質感閱讀地圖卡片 (還原附件右側深綠黑卡片) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-forest-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-forest-800">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                            <div>
+                                <p class="text-[11px] font-bold tracking-widest text-limeAccent uppercase">00 / EXECUTIVE SUMMARY</p>
+                                <h2 class="text-lg sm:text-xl font-bold mt-0.5">白皮書閱讀地圖與核心架構</h2>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-limeAccent text-forest-950">
+                                12 大核心章節
+                            </span>
+                        </div>
+
+                        <div class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                            <a href="#sec-01" class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition group">
+                                <div class="pr-3">
+                                    <div class="text-sm font-bold text-white group-hover:text-limeAccent transition">01 研究證據：變化已經開始</div>
+                                    <div class="text-xs text-gray-300 mt-0.5">生產力實證 (+15%)、能力邊界與 AI 搜尋點擊率 (-7%)</div>
+                                </div>
+                                <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-limeAccent/20 text-limeAccent">P.03</span>
+                            </a>
+
+                            <a href="#sec-02" class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition group">
+                                <div class="pr-3">
+                                    <div class="text-sm font-bold text-white group-hover:text-limeAccent transition">02 問題發現比問題解決重要</div>
+                                    <div class="text-xs text-gray-300 mt-0.5">雙層診斷矩陣：產銷人發財 × 人機料法環</div>
+                                </div>
+                                <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-200">P.04</span>
+                            </a>
+
+                            <a href="#sec-03" class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition group">
+                                <div class="pr-3">
+                                    <div class="text-sm font-bold text-white group-hover:text-limeAccent transition">03 導入決策：痛點・終點・底線</div>
+                                    <div class="text-xs text-gray-300 mt-0.5">TONY AI 導入三點思維法與風險/價值四象限</div>
+                                </div>
+                                <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-200">P.05</span>
+                            </a>
+
+                            <a href="#sec-04" class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition group">
+                                <div class="pr-3">
+                                    <div class="text-sm font-bold text-white group-hover:text-limeAccent transition">04 成效衡量：有限遊戲與無限賽局</div>
+                                    <div class="text-xs text-gray-300 mt-0.5">工時釋放再投資模型，從短期效率走向長期能力</div>
+                                </div>
+                                <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-200">P.06</span>
+                            </a>
+
+                            <a href="#sec-05" class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition group">
+                                <div class="pr-3">
+                                    <div class="text-sm font-bold text-white group-hover:text-limeAccent transition">05 工作轉型：L1~L4 組織能力成熟度</div>
+                                    <div class="text-xs text-gray-300 mt-0.5">Chat → Prompt → Skill → Agent 與 Harness 治理</div>
+                                </div>
+                                <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-gray-200">P.07</span>
+                            </a>
+
+                            <a href="#sec-06" class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition group">
+                                <div class="pr-3">
+                                    <div class="text-sm font-bold text-white group-hover:text-limeAccent transition">06-08 品牌新中間人、GEO 與國際轉譯</div>
+                                    <div class="text-xs text-gray-300 mt-0.5">理解、信任、推薦三段式與品牌 SSOT 資產建立</div>
+                                </div>
+                                <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-limeAccent/20 text-limeAccent">P.08-10</span>
+                            </a>
+
+                            <a href="#sec-09" class="flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition group">
+                                <div class="pr-3">
+                                    <div class="text-sm font-bold text-white group-hover:text-limeAccent transition">09-10 人間智慧與 90 天雙引擎展開</div>
+                                    <div class="text-xs text-gray-300 mt-0.5">衡量儀表板、GEO 240答次測試協議與行動路徑</div>
+                                </div>
+                                <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-limeAccent/20 text-limeAccent">P.11-14</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 圖1：四大思想主軸 Mermaid 互動流程圖 (含放大按鈕) -->
+            <div class="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold tracking-wider text-forest-700 uppercase">FIGURE 01 • CONCEPTUAL FRAMEWORK</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1">圖 1｜四大思想主軸（概念架構，非統計數據）</h3>
+                        <p class="text-sm text-gray-500 mt-0.5">以人的洞察為起點，透過 AI 放大思考、創造與行動的能力（點擊右上角可全螢幕放大檢視）</p>
+                    </div>
+                    <button onclick="openMermaidZoom('mermaid-hero-axes', '圖 1｜四大思想主軸（概念架構）')" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest-100 text-forest-800 hover:bg-forest-700 hover:text-white font-semibold text-xs transition">
+                        <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        <span>放大檢視流程圖</span>
+                    </button>
+                </div>
+
+                <div class="mermaid-wrapper" id="mermaid-hero-axes">
+                    <div class="mermaid">
+flowchart LR
+    A["<b>1. 問題</b><br/>重新理解工作<br/><small>從最痛的地方發現根因</small>"] --> B["<b>2. 價值</b><br/>重新定義成果<br/><small>有限遊戲支撐無限賽局</small>"]
+    B --> C["<b>3. 代理</b><br/>重新理解市場<br/><small>從品牌溝通到 AI 代理推薦</small>"]
+    C --> D["<b>4. 智慧</b><br/>回到人的意圖<br/><small>Human Insight, AI Amplified</small>"]
+    D -.->|"洞察驅動新一輪問題發現"| A
+
+    style A fill:#E2F1EE,stroke:#1D6F63,stroke-width:2px,color:#0F2922
+    style B fill:#F8F7F4,stroke:#0F2922,stroke-width:2px,color:#0F2922
+    style C fill:#E2F1EE,stroke:#1D6F63,stroke-width:2px,color:#0F2922
+    style D fill:#D4F26E,stroke:#0F2922,stroke-width:2px,color:#0F2922
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 01: 研究證據 (Page 3)
+    ====================================================================== -->
+    <section id="sec-01" class="py-16 sm:py-20 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">01 / EVIDENCE • 實證研究與趨勢數據</p>
+                <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mt-1">研究證據：變化已經開始</h2>
+                <p class="text-gray-600 mt-2 max-w-3xl">本白皮書選取公開實證與官方資料作為戰略佐證。數字揭示了 AI 的真實邊界與搜尋入口的結構性轉移，但不得直接推估單一企業的預期效益。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- 左側三項實證發現卡片 -->
+                <div class="lg:col-span-6 flex flex-col justify-between gap-5">
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-card">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-forest-100 text-forest-800 mb-2">實證一｜生產力存在情境差異</span>
+                                <h3 class="text-lg font-bold text-gray-900">客服每小時解決案件數平均增加 15%</h3>
+                            </div>
+                            <span class="text-2xl sm:text-3xl font-black text-forest-700">+15%</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                            Brynjolfsson 等人 (2025) 觀察 5,172 位客服人員，發現 AI 輔助平均提升 15% 處理量，但不同經驗者的改善幅度不一 [1]。這支持<strong>「從可衡量的工作開始」</strong>，而非宣稱所有職務都能同步提升。
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-card">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800 mb-2">實證二｜鋸齒狀技術前沿</span>
+                                <h3 class="text-lg font-bold text-gray-900">能力邊界比工具功能更重要</h3>
+                            </div>
+                            <span class="text-xl font-black text-amber-700">758 位顧問</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                            Dell'Acqua 等人研究指出，AI 對邊界內的知識任務有顯著正面效益，但在超出能力邊界的複雜管理任務上，正確解答表現反而較差 [2]。企業必須在指定任務與風險條件下實測。
+                        </p>
+                    </div>
+
+                    <div class="bg-forest-900 text-white rounded-2xl p-6 shadow-card">
+                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-limeAccent text-forest-950 mb-2">核心啟示</span>
+                        <p class="text-base sm:text-lg font-bold leading-snug">
+                            「當資訊入口改變，品牌競爭的起點也隨之改變。」
+                        </p>
+                        <p class="text-xs text-gray-300 mt-2">
+                            註：Pew Research 數據為觀察性比較，並非因果實驗，也不代表所有消費者已先問 AI，更不能直接等同最終購買行為。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 右側圖2：Pew Research Center 互動圖表 -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold text-forest-700 uppercase">FIGURE 02 • PEW RESEARCH CENTER (2025)</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">點擊率下降 7 個百分點</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">圖 2｜傳統搜尋結果連結點擊率對比</h3>
+                        <p class="text-sm text-gray-500 mt-1">樣本：900 名美國成年人、68,879 次 Google 搜尋瀏覽資料 [3]</p>
+                    </div>
+
+                    <div class="relative h-64 sm:h-72 my-6">
+                        <canvas id="pewSearchChart"></canvas>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100">
+                        <div class="p-3.5 rounded-2xl bg-cream">
+                            <div class="text-xs text-gray-500">無 AI 摘要時傳統連結點擊率</div>
+                            <div class="text-2xl font-black text-forest-900 mt-0.5">15%</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-forest-100/70">
+                            <div class="text-xs text-forest-800">有 AI 摘要時傳統連結點擊率</div>
+                            <div class="text-2xl font-black text-forest-700 mt-0.5">8% <span class="text-xs font-semibold text-rose-600">(-46.7% 相對降幅)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 02: 問題發現 (Page 4) - 含雙層問題診斷互動矩陣 + Mermaid
+    ====================================================================== -->
+    <section id="sec-02" class="py-16 sm:py-20 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">02 / PROBLEM DISCOVERY • 雙層問題診斷</p>
+                    <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mt-1">問題發現比問題解決重要</h2>
+                    <p class="text-gray-600 mt-2 max-w-3xl">
+                        「當解決問題變得愈來愈容易，發現問題就變得愈來愈重要。」不應立即把原有步驟自動化，而應先用<strong>「產銷人發財」</strong>盤點經營痛點，再用<strong>「人機料法環」</strong>追查根因。
+                    </p>
+                </div>
+                <button onclick="openMermaidZoom('mermaid-problem-flow', '圖 3｜雙層問題診斷流程（概念架構）')" class="self-start inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-gray-200 text-forest-800 hover:border-forest-700 font-semibold text-xs transition shadow-sm">
+                    <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                    <span>放大圖 3 診斷流程</span>
+                </button>
+            </div>
+
+            <!-- 圖3：雙層問題診斷流程 Mermaid -->
+            <div class="mermaid-wrapper mb-10" id="mermaid-problem-flow">
+                <div class="mermaid">
+flowchart LR
+    S1["<b>階段一：經營盤點</b><br/>產・銷・人・發・財<br/><small>鎖定經營面最痛的入口</small>"] --> S2["<b>階段二：現場診斷</b><br/>人・機・料・法・環<br/><small>追查知識與作業真實根因</small>"]
+    S2 --> S3["<b>階段三：問題定義</b><br/>證據與根因 (WWH)<br/><small>What 現象 / Why 根因</small>"]
+    S3 --> S4["<b>階段四：方案選擇</b><br/>AI 或 非 AI 方案<br/><small>流程改善 / 訓練 / 系統 / AI</small>"]
+
+    style S1 fill:#0F2922,stroke:#0F2922,color:#FFFFFF
+    style S2 fill:#1D6F63,stroke:#1D6F63,color:#FFFFFF
+    style S3 fill:#E2F1EE,stroke:#1D6F63,stroke-width:2px,color:#0F2922
+    style S4 fill:#D4F26E,stroke:#0F2922,stroke-width:2px,color:#0F2922
+                </div>
+            </div>
+
+            <!-- 互動式雙層診斷工作台：點擊「產銷人發財」查看對應「人機料法環」根因追問 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-gray-100">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-limeAccent text-forest-950">互動診斷矩陣</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2">點擊經營面向（產・銷・人・發・財），展開現場根因追查</h3>
+                    </div>
+                    <p class="text-xs text-gray-500">WWH 原則：What 看見現象 → Why 確認根因 → How 比較解方</p>
+                </div>
+
+                <!-- 五大經營面向選擇鈕 -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-6" id="dimension-tabs">
+                    <button onclick="selectDimension('prod')" data-dim="prod" class="dim-btn active p-4 rounded-2xl border-2 border-forest-900 bg-forest-900 text-white text-left transition">
+                        <div class="text-xs font-bold text-limeAccent">01 / 產</div>
+                        <div class="text-lg font-black mt-0.5">生產與營運</div>
+                        <div class="text-xs text-gray-300 mt-1">交期、品質、產能</div>
+                    </button>
+                    <button onclick="selectDimension('sales')" data-dim="sales" class="dim-btn p-4 rounded-2xl border border-gray-200 bg-cream text-gray-800 hover:border-forest-700 text-left transition">
+                        <div class="text-xs font-bold text-forest-700">02 / 銷</div>
+                        <div class="text-lg font-black mt-0.5">行銷與業務</div>
+                        <div class="text-xs text-gray-500 mt-1">需求、定位、成交</div>
+                    </button>
+                    <button onclick="selectDimension('hr')" data-dim="hr" class="dim-btn p-4 rounded-2xl border border-gray-200 bg-cream text-gray-800 hover:border-forest-700 text-left transition">
+                        <div class="text-xs font-bold text-forest-700">03 / 人</div>
+                        <div class="text-lg font-black mt-0.5">組織與人才</div>
+                        <div class="text-xs text-gray-500 mt-1">能力缺口、交接協作</div>
+                    </button>
+                    <button onclick="selectDimension('rd')" data-dim="rd" class="dim-btn p-4 rounded-2xl border border-gray-200 bg-cream text-gray-800 hover:border-forest-700 text-left transition">
+                        <div class="text-xs font-bold text-forest-700">04 / 發</div>
+                        <div class="text-lg font-black mt-0.5">研發與創新</div>
+                        <div class="text-xs text-gray-500 mt-1">重工、驗證速度</div>
+                    </button>
+                    <button onclick="selectDimension('fin')" data-dim="fin" class="dim-btn p-4 rounded-2xl border border-gray-200 bg-cream text-gray-800 hover:border-forest-700 text-left transition col-span-2 sm:col-span-1">
+                        <div class="text-xs font-bold text-forest-700">05 / 財</div>
+                        <div class="text-lg font-black mt-0.5">財務與風控</div>
+                        <div class="text-xs text-gray-500 mt-1">成本、毛利、現金流</div>
+                    </button>
+                </div>
+
+                <!-- 動態顯示內容區 -->
+                <div id="dimension-detail" class="bg-cream rounded-2xl p-6 border border-gray-200/80">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 03: 導入決策 - 痛點・終點・底線 (Page 5 + 附件三角圖風格)
+    ====================================================================== -->
+    <section id="sec-03" class="py-16 sm:py-20 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">03 / DECISION • 治理先於導入</p>
+                <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mt-1">痛點・終點・底線</h2>
+                <p class="text-gray-600 mt-2 max-w-3xl">
+                    <strong>痛點決定起點，終點決定方向，底線決定邊界。</strong> 只有通過底線門檻，才比較商業價值與投入成本；決策不應只靠「感覺最痛」。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- 左側：還原附件 1796828259438.jpg 的 SVG 三點思維三角圖 -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft">
+                    <div class="text-center mb-2">
+                        <h3 class="text-lg font-extrabold text-gray-900">圖 4｜TONY AI 導入三點思維法</h3>
+                        <p class="text-xs text-gray-500">Pain Point × End Point × Red Line</p>
+                    </div>
+
+                    <div class="w-full max-w-md mx-auto my-2">
+                        <svg viewBox="0 0 420 360" class="w-full h-auto">
+                            <!-- 三角形連線 -->
+                            <polygon points="210,75 85,285 335,285" fill="none" stroke="#9CA3AF" stroke-width="2.5" />
+                            
+                            <!-- 邊線文字標註 -->
+                            <text x="122" y="170" transform="rotate(-59 122,170)" text-anchor="middle" class="fill-gray-600 text-[13px] font-bold">值得做嗎？</text>
+                            <text x="298" y="170" transform="rotate(59 298,170)" text-anchor="middle" class="fill-gray-600 text-[13px] font-bold">風險可控</text>
+                            <text x="210" y="308" text-anchor="middle" class="fill-gray-600 text-[13px] font-bold">成果可驗證</text>
+
+                            <!-- 中央核心文字 -->
+                            <text x="210" y="205" text-anchor="middle" class="fill-gray-900 text-[20px] font-black">優先導入</text>
+                            <text x="210" y="228" text-anchor="middle" class="fill-forest-700 text-[13px] font-bold">AI 工作場景</text>
+
+                            <!-- 頂點：痛點 -->
+                            <circle cx="210" cy="75" r="54" fill="#F5E6DF" stroke="#B86B4B" stroke-width="2.5" />
+                            <text x="210" y="72" text-anchor="middle" class="fill-gray-900 text-[20px] font-black">痛點</text>
+                            <text x="210" y="92" text-anchor="middle" class="fill-gray-600 text-[11px] font-semibold">Pain Point</text>
+
+                            <!-- 左下：終點 -->
+                            <circle cx="85" cy="285" r="54" fill="#E0F0F7" stroke="#2B7A9B" stroke-width="2.5" />
+                            <text x="85" y="282" text-anchor="middle" class="fill-gray-900 text-[20px] font-black">終點</text>
+                            <text x="85" y="302" text-anchor="middle" class="fill-gray-600 text-[11px] font-semibold">End Point</text>
+
+                            <!-- 右下：底線 -->
+                            <circle cx="335" cy="285" r="54" fill="#E7E6F0" stroke="#5E5B82" stroke-width="2.5" />
+                            <text x="335" y="282" text-anchor="middle" class="fill-gray-900 text-[20px] font-black">底線</text>
+                            <text x="335" y="302" text-anchor="middle" class="fill-gray-600 text-[11px] font-semibold">Red Line</text>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-gray-100 text-xs">
+                        <div class="p-3 rounded-xl bg-orange-50/70">
+                            <div class="font-bold text-gray-900">痛點｜發現問題</div>
+                            <div class="text-gray-600 mt-0.5">用案件量、等待時間、損失確認最想解決什麼？</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-sky-50/70">
+                            <div class="font-bold text-gray-900">終點｜定義成果</div>
+                            <div class="text-gray-600 mt-0.5">先定義目標、負責人及驗收條件，以終為始。</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-indigo-50/70">
+                            <div class="font-bold text-gray-900">底線｜界定風險</div>
+                            <div class="text-gray-600 mt-0.5">檢查資料權限、人工審核、復原機制，什麼不能發生？</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：價值/風險 決策矩陣表 -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">價值與風險評估矩陣（決策優先序）</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- 象限 1 -->
+                            <div class="p-5 rounded-2xl bg-forest-900 text-white border-2 border-limeAccent shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-limeAccent text-forest-950">高價值 / 可控</span>
+                                    <span class="text-xs font-bold text-limeAccent">第一順位</span>
+                                </div>
+                                <h4 class="text-lg font-bold mt-3">優先驗證</h4>
+                                <p class="text-xs text-gray-300 mt-1">商業效益明確且符合底線規範，立即進行小規模實測。</p>
+                                <div class="mt-3 pt-3 border-t border-white/10 text-xs text-limeAccent">
+                                    示例：公開產品知識問答、標準客服草稿
+                                </div>
+                            </div>
+
+                            <!-- 象限 2 -->
+                            <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">高價值 / 未控</span>
+                                    <span class="text-xs font-bold text-amber-800">治理先行</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-gray-900 mt-3">先建立控制</h4>
+                                <p class="text-xs text-gray-600 mt-1">高風險場景值得優先治理，建立權限隔離與脫敏後再啟動。</p>
+                                <div class="mt-3 pt-3 border-t border-amber-200/60 text-xs text-amber-900 font-medium">
+                                    示例：涉及個資的客戶分析、報價單生成
+                                </div>
+                            </div>
+
+                            <!-- 象限 3 -->
+                            <div class="p-5 rounded-2xl bg-cream border border-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-200 text-gray-800">低價值 / 可控</span>
+                                    <span class="text-xs font-bold text-gray-500">輔助練兵</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-gray-900 mt-3">練兵或延後</h4>
+                                <p class="text-xs text-gray-600 mt-1">適合團隊熟悉工具手感，但不應消耗核心管理資源。</p>
+                                <div class="mt-3 pt-3 border-t border-gray-200 text-xs text-gray-700">
+                                    示例：一般文案格式整理、會議記錄摘要
+                                </div>
+                            </div>
+
+                            <!-- 象限 4 -->
+                            <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-200 text-rose-900">低價值 / 未控</span>
+                                    <span class="text-xs font-bold text-rose-700">禁止上線</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-gray-900 mt-3">暫緩執行</h4>
+                                <p class="text-xs text-gray-600 mt-1">缺乏明確商業終點且伴隨品牌或法遵風險，應直接排除。</p>
+                                <div class="mt-3 pt-3 border-t border-rose-200/60 text-xs text-rose-900 font-medium">
+                                    示例：無明確目的的全自動社群發布
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 04: 有限遊戲與無限賽局 (Page 6 + 附件對比卡片風格 + 互動計算機)
+    ====================================================================== -->
+    <section id="sec-04" class="py-16 sm:py-20 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">04 / VALUE • 從效率走向能力</p>
+                <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mt-1">有限遊戲與無限賽局</h2>
+                <p class="text-gray-600 mt-2 max-w-3xl">
+                    借用 James P. Carse 哲學 [4]：單一任務追求可驗證的短期成果（有限遊戲），企業經營則必須面對持續變動的市場與關係（無限賽局）。<strong>AI 可以幫企業贏得一場比賽，但人間智慧要讓企業有能力繼續參賽。</strong>
+                </p>
+            </div>
+
+            <!-- 還原附件 1796829745297.jpg 的雙卡片視覺設計 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <!-- 左卡：有限遊戲 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-200/90 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="w-24 h-24 mx-auto mb-5 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center">
+                            <!-- 西洋棋騎士與國王圖示 -->
+                            <svg viewBox="0 0 64 64" class="w-14 h-14 text-forest-900" fill="currentColor">
+                                <path d="M18 52h28v4H18v-4zm3-6h22l-2-6H23l-2 6zm3-10h16c0-6-3-10-6-13l3-7-6-4-4 4-5 3c-2 2-2 6 0 8l4 1c-1 2-2 5-2 8z"/>
+                            </svg>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-2xl font-black text-gray-900">有限遊戲</h3>
+                            <p class="text-sm font-medium text-gray-500 mt-0.5">Finite Game • 本局成果</p>
+                        </div>
+                        <hr class="my-5 border-gray-100">
+                        <ul class="space-y-2.5 text-sm text-gray-700">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest-700"></span>有明確目標、規則與可驗證成果</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest-700"></span>指標：工作時間、返工率、單次成本、轉換率</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest-700"></span>任務完成速度與品質達標率</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 text-center">
+                        <span class="font-extrabold text-gray-900 text-base">核心目標：把這一局做好。</span>
+                    </div>
+                </div>
+
+                <!-- 右卡：無限賽局 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-200/90 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="w-24 h-24 mx-auto mb-5 rounded-2xl bg-forest-100/70 border border-forest-700/20 flex items-center justify-center">
+                            <!-- 無限符號 SVG -->
+                            <svg viewBox="0 0 100 50" class="w-16 h-10 text-forest-700" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+                                <path d="M25,10 C12,10 12,40 25,40 C38,40 62,10 75,10 C88,10 88,40 75,40 C62,40 38,10 25,10 Z"/>
+                            </svg>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-2xl font-black text-gray-900">無限賽局</h3>
+                            <p class="text-sm font-medium text-forest-700 mt-0.5">Infinite Game • 下一局能力</p>
+                        </div>
+                        <hr class="my-5 border-gray-100">
+                        <ul class="space-y-2.5 text-sm text-gray-700">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest-700"></span>環境、規則與參與者持續動態改變</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest-700"></span>追問：有沒有增加深度顧客互動時間？</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest-700"></span>有沒有累積可複用知識、新服務與品牌信任？</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 text-center">
+                        <span class="font-extrabold text-forest-700 text-base">核心目標：讓企業有能力繼續下一局。</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 圖5 轉換流程 + 互動「淨釋放工時再投資模擬器」 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft">
+                <div class="flex flex-col lg:flex-row gap-8 items-center">
+                    <div class="lg:w-7/12 w-full">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold text-gray-900">圖 5｜短期成果轉化為長期能力（概念架構）</h3>
+                            <button onclick="openMermaidZoom('mermaid-finite-infinite', '圖 5｜短期成果轉化為長期能力')" class="text-xs font-semibold text-forest-700 hover:underline flex items-center gap-1">
+                                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> 放大圖表
+                            </button>
+                        </div>
+                        <div class="mermaid-wrapper" id="mermaid-finite-infinite">
+                            <div class="mermaid">
+flowchart LR
+    F["<b>有限遊戲</b><br/>完成單一任務"] --> R["<b>資源釋放</b><br/>扣除審核後之淨工時"]
+    R --> I["<b>價值再投入</b><br/>顧客訪談 / 服務創新"]
+    I --> INF["<b>無限賽局</b><br/>持續競爭能力"]
+
+    style F fill:#F8F7F4,stroke:#0F2922,color:#0F2922
+    style R fill:#E2F1EE,stroke:#1D6F63,color:#0F2922
+    style I fill:#D4F26E,stroke:#0F2922,color:#0F2922
+    style INF fill:#0F2922,stroke:#0F2922,color:#FFFFFF
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 互動工時試算器 (白皮書第6頁範例) -->
+                    <div class="lg:w-5/12 w-full bg-cream rounded-2xl p-5 border border-gray-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-forest-900 text-limeAccent">淨工時再投資試算</span>
+                            <span class="text-xs text-gray-500">不能直接把工時當現金收益</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>原每週任務工時：<strong id="val-orig">8</strong> 小時</span>
+                                </div>
+                                <input type="range" id="slider-orig" min="4" max="40" value="8" oninput="updateTimeCalc()" class="w-full accent-forest-700">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>AI 輔助後執行工時：<strong id="val-ai">2</strong> 小時</span>
+                                </div>
+                                <input type="range" id="slider-ai" min="1" max="20" value="2" oninput="updateTimeCalc()" class="w-full accent-forest-700">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>新增人工審核治理工時：<strong id="val-audit">1</strong> 小時</span>
+                                </div>
+                                <input type="range" id="slider-audit" min="0" max="10" value="1" oninput="updateTimeCalc()" class="w-full accent-forest-700">
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-gray-200 grid grid-cols-2 gap-3">
+                            <div class="bg-white p-3 rounded-xl">
+                                <div class="text-[11px] text-gray-500">帳面節省比率</div>
+                                <div class="text-lg font-black text-gray-800" id="res-gross">75% (6h)</div>
+                            </div>
+                            <div class="bg-forest-900 text-white p-3 rounded-xl">
+                                <div class="text-[11px] text-limeAccent">可再投資淨釋放工時</div>
+                                <div class="text-lg font-black" id="res-net">5 小時 / 週</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 05: 工作轉型 - L1~L4 成熟度模型 (Page 7)
+    ====================================================================== -->
+    <section id="sec-05" class="py-16 sm:py-20 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">05 / WORK TRANSFORMATION • 組織資產沉澱</p>
+                    <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mt-1">從個人使用走向組織能力</h2>
+                    <p class="text-gray-600 mt-2 max-w-3xl">
+                        「一個人會使用 AI，是個人能力；經驗能被組織使用，才是企業能力。」轉型的驗收不是工具數量，而是方法在不同員工手中仍能可靠產出。
+                    </p>
+                </div>
+                <button onclick="openMermaidZoom('mermaid-maturity', '圖 6｜TONY AI Work Maturity Model')" class="self-start inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-gray-200 text-forest-800 hover:border-forest-700 font-semibold text-xs transition shadow-sm">
+                    <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                    <span>放大成熟度階梯圖</span>
+                </button>
+            </div>
+
+            <!-- 圖6：TONY AI Work Maturity Model Mermaid -->
+            <div class="mermaid-wrapper mb-8" id="mermaid-maturity">
+                <div class="mermaid">
+flowchart LR
+    L1["<b>L1 Chat</b><br/>探索與問答<br/><small>個人即時靈感與草稿</small>"] --> L2["<b>L2 Prompt</b><br/>任務指令<br/><small>結構化輸入與可重複性</small>"]
+    L2 --> L3["<b>L3 Skill</b><br/>方法與標準<br/><small>封裝專業流程與品質規則</small>"]
+    L3 --> L4["<b>L4 Agent</b><br/>受治理執行<br/><small>跨工具與條件式任務執行</small>"]
+
+    style L1 fill:#F8F7F4,stroke:#9CA3AF,color:#111827
+    style L2 fill:#E2F1EE,stroke:#1D6F63,color:#0F2922
+    style L3 fill:#1D6F63,stroke:#0F2922,color:#FFFFFF
+    style L4 fill:#0F2922,stroke:#D4F26E,stroke-width:2px,color:#D4F26E
+                </div>
+            </div>
+
+            <!-- 四層成熟度詳解卡片 + Harness 說明 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-card">
+                    <span class="text-xs font-black px-2.5 py-1 rounded-md bg-gray-100 text-gray-700">L1 • CHAT</span>
+                    <h3 class="text-lg font-bold text-gray-900 mt-3">探索問題與解法</h3>
+                    <p class="text-xs text-gray-500 mt-1">適用：簡單且低頻的日常探索</p>
+                    <div class="mt-4 pt-3 border-t border-gray-100 text-xs">
+                        <span class="font-bold text-forest-700">驗收重點：</span>答案是否可靠？
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-card">
+                    <span class="text-xs font-black px-2.5 py-1 rounded-md bg-forest-100 text-forest-800">L2 • PROMPT</span>
+                    <h3 class="text-lg font-bold text-gray-900 mt-3">固定任務可重複性</h3>
+                    <p class="text-xs text-gray-500 mt-1">適用：單一步驟的標準化指令</p>
+                    <div class="mt-4 pt-3 border-t border-gray-100 text-xs">
+                        <span class="font-bold text-forest-700">驗收重點：</span>不同人能否重現？
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border-2 border-forest-700 shadow-card">
+                    <span class="text-xs font-black px-2.5 py-1 rounded-md bg-forest-700 text-white">L3 • SKILL (核心關鍵)</span>
+                    <h3 class="text-lg font-bold text-gray-900 mt-3">封裝專業、流程與規則</h3>
+                    <p class="text-xs text-gray-500 mt-1">適用：穩定重複的專業作業</p>
+                    <div class="mt-4 pt-3 border-t border-gray-100 text-xs">
+                        <span class="font-bold text-forest-700">驗收重點：</span>是否有版本、測試與負責人？
+                    </div>
+                </div>
+
+                <div class="bg-forest-900 text-white rounded-2xl p-6 shadow-card">
+                    <span class="text-xs font-black px-2.5 py-1 rounded-md bg-limeAccent text-forest-950">L4 • AGENT</span>
+                    <h3 class="text-lg font-bold mt-3">跨工具條件式執行</h3>
+                    <p class="text-xs text-gray-300 mt-1">適用：跨系統、多步驟協同任務</p>
+                    <div class="mt-4 pt-3 border-t border-white/10 text-xs">
+                        <span class="font-bold text-limeAccent">驗收重點：</span>權限、監督、紀錄與停止機制
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-sand/70 rounded-2xl p-5 border border-gray-200/80 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="px-3 py-1.5 rounded-xl bg-forest-900 text-limeAccent text-xs font-extrabold shrink-0">
+                    HARNESS 控制環境
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed">
+                    <strong>Harness</strong> 指承載任務執行的控制環境（工具權限、資料存取、狀態管理、審核與評估）。它不是必然更高一級的成熟度，也不是每項任務都必須升級為 Agent；唯有具備擁有者、規格與異常處置，個人經驗才能轉化為組織資產。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 06 - 08: 新中間人、GEO 知識資產與國際品牌轉譯 (Page 8-10)
+    ====================================================================== -->
+    <section id="sec-06" class="py-16 sm:py-20 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">06 - 08 / AGENTIC BRAND & GEO • 品牌成長新戰場</p>
+                <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mt-1">從品牌溝通到 AI 代理推薦</h2>
+                <p class="text-gray-600 mt-2 max-w-3xl">
+                    <strong>「AI 是消費者的代理人，卻可能成為品牌的代言者。」</strong> 過去擔心消費者不知道你，未來還要擔心消費者的 AI 不知道你。
+                </p>
+            </div>
+
+            <!-- 還原附件 1796829788785.jpg 品牌溝通結構改變 (圖7) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft mb-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900">圖 7｜品牌溝通結構的改變：新增的 AI 中介路徑</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">原有品牌與消費者的直接關係仍然存在，但 AI Agent 正在加入資訊篩選與比較鏈</p>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-forest-100 text-forest-800">OpenAI 商品資料整合實證 [5]</span>
+                </div>
+
+                <!-- 傳統路徑 -->
+                <div class="mb-6">
+                    <p class="text-xs font-bold text-gray-400 mb-3">傳統品牌行銷的基本邏輯</p>
+                    <div class="flex items-center justify-center gap-4 sm:gap-8 max-w-2xl mx-auto">
+                        <div class="flex-1 py-4 px-6 rounded-2xl bg-slate-100 border-2 border-slate-400 text-center">
+                            <div class="text-lg font-black text-gray-900">品牌</div>
+                            <div class="text-xs text-gray-500">Brand</div>
+                        </div>
+                        <div class="flex flex-col items-center text-gray-600">
+                            <span class="text-xs font-bold mb-1">行銷溝通</span>
+                            <div class="w-16 sm:w-28 h-0.5 bg-gray-800 relative">
+                                <div class="absolute right-0 -top-1.5 w-3 h-3 border-t-2 border-r-2 border-gray-800 rotate-45"></div>
+                            </div>
+                        </div>
+                        <div class="flex-1 py-4 px-6 rounded-2xl bg-slate-100 border-2 border-slate-400 text-center">
+                            <div class="text-lg font-black text-gray-900">消費者</div>
+                            <div class="text-xs text-gray-500">Consumer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-6 border-gray-100">
+
+                <!-- AI 代理時代新路徑 -->
+                <div>
+                    <p class="text-xs font-bold text-forest-700 mb-3">AI 代理時代的新興品牌溝通路徑</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 max-w-3xl mx-auto">
+                        <div class="w-full sm:flex-1 py-4 px-5 rounded-2xl bg-slate-100 border-2 border-slate-400 text-center">
+                            <div class="text-lg font-black text-gray-900">品牌</div>
+                            <div class="text-xs text-gray-500">提供可信知識</div>
+                        </div>
+                        <div class="text-forest-700 font-black text-xl rotate-90 sm:rotate-0">→</div>
+                        <div class="w-full sm:flex-[1.3] py-5 px-6 rounded-2xl bg-forest-100/80 border-2 border-forest-700 text-center shadow-sm">
+                            <div class="text-xl font-black text-forest-900">AI Agent</div>
+                            <div class="text-xs font-bold text-forest-700 mt-0.5">新興中間人</div>
+                            <div class="text-xs text-gray-700 mt-2">理解 ・ 比較 ・ 篩選 ・ 推薦</div>
+                        </div>
+                        <div class="text-forest-700 font-black text-xl rotate-90 sm:rotate-0">→</div>
+                        <div class="w-full sm:flex-1 py-4 px-5 rounded-2xl bg-slate-100 border-2 border-slate-400 text-center">
+                            <div class="text-lg font-black text-gray-900">消費者</div>
+                            <div class="text-xs text-gray-500">選擇與決策</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 max-w-2xl mx-auto border-b-2 border-dashed border-gray-300 h-4 relative">
+                        <span class="bg-white px-3 text-xs font-semibold text-gray-500 absolute left-1/2 -translate-x-1/2 top-1.5 whitespace-nowrap">
+                            原有品牌與消費者的直接關係仍然存在
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 戰略問句對照表 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-10 pt-6 border-t border-gray-100 text-sm">
+                    <div class="p-4 rounded-2xl bg-cream">
+                        <div class="font-bold text-gray-500 text-xs mb-2">過去行銷重點</div>
+                        <ul class="space-y-1.5 text-gray-700">
+                            <li>1. 人是否看見品牌？</li>
+                            <li>2. 人是否理解產品價值？</li>
+                            <li>3. 人是否相信品牌承諾？</li>
+                            <li>4. 人是否最終選擇品牌？</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-forest-900 text-white">
+                        <div class="font-bold text-limeAccent text-xs mb-2">新增戰略問題 (Agentic Era)</div>
+                        <ul class="space-y-1.5 text-gray-100">
+                            <li>1. <strong>AI 是否能取得</strong>品牌結構化資訊？</li>
+                            <li>2. <strong>AI 是否能正確描述</strong>與競品的差異？</li>
+                            <li>3. <strong>是否有一致資訊</strong>與第三方獨立佐證？</li>
+                            <li>4. <strong>品牌是否精準符合</strong>使用者當下需求情境？</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 還原附件 1796829772930.jpg：Understand Me × Trust Me × Recommend Me (圖8) + SSOT 四層資產 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft">
+                    <span class="text-xs font-bold text-forest-700 uppercase">FIGURE 08 • GEO STRATEGY</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-1 mb-6">Understand Me × Trust Me × Recommend Me</h3>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 pb-6 border-b border-gray-100">
+                            <div class="w-12 h-12 rounded-2xl bg-cream border border-gray-200 flex items-center justify-center shrink-0 text-forest-900">
+                                <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-gray-900">讓 AI 理解你 <span class="text-sm font-semibold text-forest-700">Understand Me</span></h4>
+                                <p class="text-sm text-gray-700 mt-1">你是誰？你提供什麼價值？你與競爭對手有什麼不同？</p>
+                                <p class="text-xs text-gray-500 mt-1">關鍵基礎：品牌知識庫、明確定位、產品與服務結構化知識。</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 pb-6 border-b border-gray-100">
+                            <div class="w-12 h-12 rounded-2xl bg-cream border border-gray-200 flex items-center justify-center shrink-0 text-forest-900">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-gray-900">讓 AI 信任你 <span class="text-sm font-semibold text-forest-700">Trust Me</span></h4>
+                                <p class="text-sm text-gray-700 mt-1">你的資訊是否正確、一致、可信，而且有足夠的證據支持？</p>
+                                <p class="text-xs text-gray-500 mt-1">關鍵基礎：Single Source of Truth、品牌權媒體、第三方佐證、真實評價。</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-forest-900 text-limeAccent flex items-center justify-center shrink-0">
+                                <i data-lucide="message-square-quote" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-gray-900">讓 AI 推薦你 <span class="text-sm font-semibold text-forest-700">Recommend Me</span></h4>
+                                <p class="text-sm text-gray-700 mt-1">當使用者提出具體需求時，你的品牌是否有充分理由成為適合選擇？</p>
+                                <p class="text-xs text-gray-500 mt-1">關鍵基礎：使用情境適配、差異化價值、GEO 生成式引擎優化 [6][7]。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：品牌知識資產四層架構 + 08 國際品牌轉譯 -->
+                <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">GEO 品牌知識資產四層架構</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3.5 rounded-xl bg-cream flex items-start justify-between gap-3">
+                                <span class="font-bold text-forest-900 shrink-0">1. 內部 SSOT</span>
+                                <span class="text-gray-600 text-right">企業內部核准的定位、規格、價格版本與品牌承諾權威基準</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-cream flex items-start justify-between gap-3">
+                                <span class="font-bold text-forest-900 shrink-0">2. 公開權媒體</span>
+                                <span class="text-gray-600 text-right">官方網站、FAQ、案例、產品資料與在地語言結構化頁面</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-cream flex items-start justify-between gap-3">
+                                <span class="font-bold text-forest-900 shrink-0">3. 外部佐證</span>
+                                <span class="text-gray-600 text-right">可信第三方測試、國際認證、可查驗的真實客戶經驗</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-forest-100/70 flex items-start justify-between gap-3">
+                                <span class="font-bold text-forest-900 shrink-0">4. 驗證與治理</span>
+                                <span class="text-gray-700 text-right">來源追溯、更新週期、責任人與錯誤修正（機密不得公開）</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 08 國際品牌：從翻譯走向價值轉譯 -->
+                    <div class="bg-forest-900 text-white rounded-3xl p-6 sm:p-7 shadow-soft">
+                        <span class="text-xs font-bold text-limeAccent uppercase">08 / GLOBAL BRAND • 從翻譯走向價值轉譯</span>
+                        <h3 class="text-lg font-bold mt-1">「品牌出海，不只是把自己帶出去，更是把世界帶回來。」</h3>
+                        <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+                            例如臺灣健康生活品牌進入新加坡與日本，不宜直接假定偏好，而應以<strong>「全球核心品牌知識庫 → 在地需求假設 → 真實市場實驗 → 組織知識回饋」</strong>（圖 9）進行驗證。語言翻譯不代表價值被理解。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 09 - 10: 人間智慧、策略雙引擎、衡量儀表板與 90 天藍圖 (Page 11-14)
+    ====================================================================== -->
+    <section id="sec-09" class="py-16 sm:py-20 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">09 - 10 / HUMAN WISDOM & STRATEGY • 雙引擎整合與落地</p>
+                <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mt-1">人工智能與人間智慧：內外雙引擎展開</h2>
+                <p class="text-gray-600 mt-2 max-w-3xl">
+                    「讓 AI 理解你的品牌，讓你的品牌更理解人。」同一件手錶可能是創業紀念、退休禮物或日常工具；AI 能分析訊號，人則負責理解意圖並承擔決策責任。
+                </p>
+            </div>
+
+            <!-- 還原附件 1796829719914.jpg 四層核心理念堆疊圖 + 圖11 內外雙引擎 Mermaid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+                <!-- 左側：四層企業經營理念堆疊 -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft flex flex-col justify-between text-center">
+                    <div class="py-3">
+                        <div class="text-xs font-bold text-gray-400">第一層｜企業 AI 轉型</div>
+                        <div class="text-lg font-black text-gray-900 mt-1">痛點 × 終點 × 底線</div>
+                        <div class="text-xs text-gray-500 mt-0.5">從企業經營的本質發現問題</div>
+                    </div>
+                    <div class="text-forest-700 font-bold">↓</div>
+                    <div class="py-3 border-t border-gray-100">
+                        <div class="text-xs font-bold text-gray-400">第二層｜AI 科技落地</div>
+                        <div class="text-lg font-black text-gray-900 mt-1">有限遊戲 × 無限賽局</div>
+                        <div class="text-xs text-gray-500 mt-0.5">從效率提升走向價值創造</div>
+                    </div>
+                    <div class="text-forest-700 font-bold">↓</div>
+                    <div class="py-3 border-t border-gray-100">
+                        <div class="text-xs font-bold text-gray-400">第三層｜國際品牌成長</div>
+                        <div class="text-lg font-black text-gray-900 mt-1">AI 代理 × AI 代言</div>
+                        <div class="text-xs text-gray-500 mt-0.5">讓 AI 理解你、信任你、推薦你</div>
+                    </div>
+                    <div class="text-forest-700 font-bold">↓</div>
+                    <div class="py-4 px-4 rounded-2xl bg-forest-900 text-white mt-2">
+                        <div class="text-xs font-bold text-limeAccent">第四層｜企業經營的核心理念</div>
+                        <div class="text-xl font-black mt-1">人工智能 × 人間智慧</div>
+                        <div class="text-xs text-gray-300 mt-0.5">Human Insight, AI Amplified.</div>
+                    </div>
+                </div>
+
+                <!-- 右側：圖11 內外雙引擎整合架構 Mermaid -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div>
+                                <span class="text-xs font-bold text-forest-700 uppercase">FIGURE 11 • DUAL-ENGINE ARCHITECTURE</span>
+                                <h3 class="text-xl font-bold text-gray-900">圖 11｜企業 AI 工作轉型與品牌成長整合架構</h3>
+                            </div>
+                            <button onclick="openMermaidZoom('mermaid-dual-engine', '圖 11｜內外雙引擎整合架構')" class="px-3 py-1.5 rounded-xl bg-forest-100 text-forest-800 hover:bg-forest-700 hover:text-white text-xs font-semibold transition flex items-center gap-1">
+                                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> 放大
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">內部工作代理與外部消費代理並非同一系統；品牌知識治理是兩者共同基礎，但內外資料必須嚴格區隔。</p>
+                    </div>
+
+                    <div class="mermaid-wrapper" id="mermaid-dual-engine">
+                        <div class="mermaid">
+flowchart TB
+    G["<b>問題治理基石</b><br/>痛點 / 終點 / 底線"] --> IN["<b>內部引擎：工作轉型</b><br/>Skill 與受治理 Agent<br/><small>提升流程品質與淨工時釋放</small>"]
+    G --> OUT["<b>外部引擎：品牌成長</b><br/>品牌 SSOT 知識與 GEO<br/><small>提升 AI 理解、信任與推薦</small>"]
+    IN --> GROW["<b>長期成長與市場學習</b><br/>組織能力累積 × 真實顧客回饋"]
+    OUT --> GROW
+    GROW -.->|"修正知識缺口與流程基準"| G
+
+    style G fill:#0F2922,stroke:#0F2922,color:#FFFFFF
+    style IN fill:#E2F1EE,stroke:#1D6F63,stroke-width:2px,color:#0F2922
+    style OUT fill:#E2F1EE,stroke:#1D6F63,stroke-width:2px,color:#0F2922
+    style GROW fill:#D4F26E,stroke:#0F2922,stroke-width:2px,color:#0F2922
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-4 rounded-2xl bg-cream text-xs text-gray-700 leading-relaxed">
+                        <strong>假設案例（臺灣中小品牌海外詢價）：</strong>痛點為海外詢價回覆慢；終點為縮短合格回覆時間並維持品質；底線為<strong>不得洩漏成本與未公開價格</strong>。對內建立業務回覆 Skill（保留人工審核），對外發布產品 FAQ 並以在地語言實測 GEO。
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 10B: 衡量儀表板與驗證設計 (Page 13) -->
+            <div id="sec-10" class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft mb-12">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">10B / MEASUREMENT • 模擬驗證儀表板</span>
+                        <h3 class="text-2xl font-black text-gray-900 mt-1">衡量儀表板與 GEO 240 答次測試協議</h3>
+                        <p class="text-xs text-gray-500 mt-1">註：以下數值為示範用模擬資料，非外部研究或實際企業績效。實際目標需依企業基線、成本與風險重新設定。</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-forest-900 text-limeAccent text-xs font-bold">
+                            GEO 測試協議：20 問句 × 2 語言 × 2 平台 × 3 重複 = 240 答次
+                        </span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- 互動雷達/長條圖 -->
+                    <div class="lg:col-span-5">
+                        <div class="relative h-72">
+                            <canvas id="kpiBenchmarkChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 六大指標完整數據表 -->
+                    <div class="lg:col-span-7 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b-2 border-gray-200 text-xs font-bold text-gray-500 uppercase">
+                                    <th class="py-3 px-3">衡量指標</th>
+                                    <th class="py-3 px-3">基準 → 目標 (模擬)</th>
+                                    <th class="py-3 px-3">驗證與追蹤方式</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-cream/60">
+                                    <td class="py-3 px-3 font-bold text-gray-900">合格詢價回覆中位時間</td>
+                                    <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-800 font-bold text-xs">8 小時 → 4 小時 (-50%)</span></td>
+                                    <td class="py-3 px-3 text-xs text-gray-600">固定案件類型；紀錄收件至合格回覆時間</td>
+                                </tr>
+                                <tr class="hover:bg-cream/60">
+                                    <td class="py-3 px-3 font-bold text-gray-900">一次審核合格率</td>
+                                    <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-800 font-bold text-xs">80% → 95%</span></td>
+                                    <td class="py-3 px-3 text-xs text-gray-600">合格件數 / 人工抽查總件數</td>
+                                </tr>
+                                <tr class="hover:bg-cream/60">
+                                    <td class="py-3 px-3 font-bold text-gray-900">品牌事實正確率</td>
+                                    <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-800 font-bold text-xs">60% → 85%</span></td>
+                                    <td class="py-3 px-3 text-xs text-gray-600">正確事實數 / AI 回答中可核對事實總數</td>
+                                </tr>
+                                <tr class="hover:bg-cream/60">
+                                    <td class="py-3 px-3 font-bold text-gray-900">適切推薦率</td>
+                                    <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-800 font-bold text-xs">20% → 35%</span></td>
+                                    <td class="py-3 px-3 text-xs text-gray-600">適配問句出現品牌次數 / 適配問句總數（另設不適配問句防誤推）</td>
+                                </tr>
+                                <tr class="hover:bg-cream/60">
+                                    <td class="py-3 px-3 font-bold text-gray-900">可追溯引用率</td>
+                                    <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg bg-forest-100 text-forest-800 font-bold text-xs">30% → 60%</span></td>
+                                    <td class="py-3 px-3 text-xs text-gray-600">附有可信權威來源連結的答案 / 抽查答案數</td>
+                                </tr>
+                                <tr class="bg-rose-50/50">
+                                    <td class="py-3 px-3 font-bold text-rose-900">重大資料外洩事件</td>
+                                    <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold text-xs">0 → 0 (零容忍)</span></td>
+                                    <td class="py-3 px-3 text-xs text-rose-800 font-medium">事件紀錄；任何重大外洩須立即啟動停止機制</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ROI 公式提示框 -->
+                <div class="mt-6 pt-5 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-gray-600">
+                    <div>
+                        <strong class="text-gray-900">嚴謹 ROI 計算原則：</strong> ROI = (可歸因效益 − 完整成本) / 完整成本。完整成本須納入模型、導入、人員審核、維護與風險處理；效益須排除季節與促銷干擾。
+                    </div>
+                    <button onclick="openSimulatorModal()" class="shrink-0 font-bold text-forest-700 hover:underline">
+                        開啟 ROI 與 90 天評估工具 →
+                    </button>
+                </div>
+            </div>
+
+            <!-- SECTION 10C: 未來 90 天行動路徑 (Page 14) -->
+            <div class="bg-forest-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-extrabold tracking-widest text-limeAccent uppercase">10C / ACTION ROADMAP • 未來九十天</span>
+                        <h3 class="text-2xl sm:text-3xl font-black mt-1">未來 90 天：建立品牌知識資產與組織能力</h3>
+                        <p class="text-sm text-gray-300 mt-1">對內，AI 是企業的工作代理人；對外，AI 可能成為品牌的代言者。</p>
+                    </div>
+                    <button onclick="openMermaidZoom('mermaid-roadmap', '圖 12｜九十天行動路徑')" class="self-start inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-limeAccent text-xs font-semibold transition">
+                        <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        <span>放大圖 12 路徑</span>
+                    </button>
+                </div>
+
+                <!-- 圖12 Mermaid -->
+                <div class="mermaid-wrapper mb-8 bg-white" id="mermaid-roadmap">
+                    <div class="mermaid">
+flowchart LR
+    D30["<b>01 - 30 天</b><br/>診斷與基線<br/><small>場景清單 / 品牌健檢 / 資料盤點</small>"] --> D60["<b>31 - 60 天</b><br/>知識與實驗<br/><small>品牌 SSOT / 核准 FAQ / 試行 Skill</small>"]
+    D60 --> D90["<b>61 - 90 天</b><br/>驗證與決策<br/><small>240答次測試 / 成效比較 / 管理決策</small>"]
+    D90 --> DEC{"<b>第 90 天管理層三選一</b>"}
+    DEC -->|"達標可複製"| EXP["擴大部署"]
+    DEC -->|"資訊不一致"| FIX["修正治理"]
+    DEC -->|"品質未達標"| STOP["縮小或停止"]
+
+    style D30 fill:#E2F1EE,stroke:#1D6F63,color:#0F2922
+    style D60 fill:#1D6F63,stroke:#0F2922,color:#FFFFFF
+    style D90 fill:#0F2922,stroke:#D4F26E,stroke-width:2px,color:#D4F26E
+    style DEC fill:#D4F26E,stroke:#0F2922,color:#0F2922
+                    </div>
+                </div>
+
+                <!-- 三階段細節卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs font-bold text-limeAccent">PHASE 01 • 第 1 - 30 天</div>
+                        <h4 class="text-lg font-bold mt-1">診斷與基線建立</h4>
+                        <p class="text-xs text-gray-300 mt-3"><strong class="text-white">必交成果：</strong>場景清單、品牌 AI 健檢報告、內部資料盤點</p>
+                        <p class="text-xs text-limeAccent mt-2"><strong>通過條件：</strong>明確問題負責人、量化基線與紅線底線</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs font-bold text-limeAccent">PHASE 02 • 第 31 - 60 天</div>
+                        <h4 class="text-lg font-bold mt-1">知識庫與小規模實驗</h4>
+                        <p class="text-xs text-gray-300 mt-3"><strong class="text-white">必交成果：</strong>品牌 SSOT 權威庫、核准版對外 FAQ、試行 Skill</p>
+                        <p class="text-xs text-limeAccent mt-2"><strong>通過條件：</strong>所有知識來源可追溯，風險控制機制經實測</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs font-bold text-limeAccent">PHASE 03 • 第 61 - 90 天</div>
+                        <h4 class="text-lg font-bold mt-1">市場驗證與戰略決策</h4>
+                        <p class="text-xs text-gray-300 mt-3"><strong class="text-white">必交成果：</strong>市場題庫測試報告、前後成效比較、決策建議書</p>
+                        <p class="text-xs text-limeAccent mt-2"><strong>通過條件：</strong>達到預定品質與風險門檻（允許修正或停止）</p>
+                    </div>
+                </div>
+
+                <!-- 董事長明天可以問的三個問題 -->
+                <div class="p-6 rounded-2xl bg-limeAccent text-forest-950">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-black uppercase tracking-wider">BOARDROOM QUESTIONS • 決策者行動清單</span>
+                            <h4 class="text-xl font-black mt-0.5">董事長明天可以問的三個問題</h4>
+                        </div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-forest-900 text-white self-start lg:self-center">
+                            不要只問企業用了多少 AI，要問企業多了什麼能力
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-sm font-bold">
+                        <div class="p-3.5 rounded-xl bg-white/80">
+                            <span class="text-forest-700 block text-xs mb-1">問題一</span>
+                            「我們目前最痛、最值得優先解決的工作是什麼？」
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/80">
+                            <span class="text-forest-700 block text-xs mb-1">問題二</span>
+                            「主流 AI 代理現在如何向消費者描述我們的品牌？」
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white/80">
+                            <span class="text-forest-700 block text-xs mb-1">問題三</span>
+                            「九十天後，我們希望企業多出哪一項可驗證的能力？」
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 11 - 12: 核心金句索引與研究參考來源 (Page 15-16)
+    ====================================================================== -->
+    <section id="sec-11" class="py-16 sm:py-20 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 金句精選橫幅 -->
+            <div class="mb-14">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">11 / QUOTATION INDEX • 核心思想提煉</p>
+                        <h2 class="text-2xl sm:text-3xl font-black text-gray-900 mt-1">TONY 核心金句索引（12 則）</h2>
+                    </div>
+                    <button onclick="openQuoteModal()" class="self-start inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition">
+                        <i data-lucide="copy" class="w-4 h-4 text-limeAccent"></i>
+                        <span>開啟金句檢索與複製卡</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="quotes-grid">
+                    <!-- 由 JS 渲染全部 12 則金句 -->
+                </div>
+            </div>
+
+            <!-- 12 / REFERENCES 研究來源與聲明 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-soft">
+                <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">12 / REFERENCES & DISCLAIMER</p>
+                <h3 class="text-xl font-bold text-gray-900 mt-1 mb-3">研究來源、限制與作者聲明</h3>
+                <p class="text-xs text-gray-600 leading-relaxed mb-5">
+                    本稿以觀點論證與策略設計為主，非全面市場調查或因果模型驗證。AI 成為主要消費入口、品牌知識治理提升推薦機會、以及長期組織能力改善等，均為需持續測試的戰略假設。外部實證的時間、地區、樣本與任務不同，不宜直接合併或外推。
+                </p>
+
+                <ol class="space-y-2 text-xs text-gray-600 list-decimal list-inside border-t border-gray-100 pt-4">
+                    <li>Brynjolfsson, E., Li, D., & Raymond, L. (2025). <em>Generative AI at Work</em>. Quarterly Journal of Economics, 140(2).</li>
+                    <li>Dell'Acqua, F., et al. (2026). <em>Navigating the Jagged Technological Frontier</em>. Organization Science.</li>
+                    <li>Chapekis, A., & Lieb, A. (2025-07-22). <em>Google users are less likely to click on links when an AI summary appears in the results</em>. Pew Research Center.</li>
+                    <li>Carse, J. P. (1986). <em>Finite and Infinite Games</em>.</li>
+                    <li>OpenAI. <em>Shopping with ChatGPT Search; Submit product feeds</em>.</li>
+                    <li>Aggarwal, P., et al. (2024). <em>GEO: Generative Engine Optimization</em>. KDD 2024.</li>
+                    <li>Google Search Central. <em>Guide to optimizing for generative AI features on Google Search</em>.</li>
+                </ol>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-gray-500">
+                    <span>外部來源查核：2026年12月9日 ｜ 原創觀點與方法論：楊文澤（TONY老師）</span>
+                    <span>TONY STUDIO • Human Insight, AI Amplified.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 13: 平台架構理論框架創作者 — TONY 楊文澤 老師簡介
+    ====================================================================== -->
+    <section id="sec-author" class="py-16 sm:py-20 bg-sand/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <p class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">FRAMEWORK CREATOR • 平台架構理論框架創作者</p>
+                <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mt-1">關於 TONY 楊文澤 老師</h2>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200/90 shadow-soft">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                    
+                    <!-- 左欄：頭像、頭銜與現職/學歷卡片 -->
+                    <div class="lg:col-span-4 space-y-6">
+                        <div class="bg-forest-900 text-white rounded-3xl p-6 text-center shadow-md border border-forest-800">
+                            <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full p-1.5 bg-gradient-to-tr from-limeAccent to-forest-700 shadow-lg mb-4">
+                                <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+                                     alt="TONY 楊文澤 老師頭像"
+                                     onerror="this.src='https://placehold.co/200x200/0F2922/D4F26E?text=TONY'"
+                                     class="w-full h-full object-cover rounded-full bg-forest-950">
+                            </div>
+                            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-limeAccent text-forest-950 mb-2">
+                                平台創作者簡介
+                            </span>
+                            <h3 class="text-2xl font-black tracking-tight">TONY 楊文澤 老師</h3>
+                            <div class="mt-3 flex flex-wrap justify-center gap-1.5 text-xs">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-gray-100 font-medium">資深數位行銷科技顧問</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-gray-100 font-medium">生成式 AI 創作者</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-gray-100 font-medium">創業導師</span>
+                            </div>
+                        </div>
+
+                        <!-- 現職 Current -->
+                        <div class="bg-cream rounded-2xl p-5 border border-gray-200/80">
+                            <div class="flex items-center gap-2 text-xs font-extrabold text-forest-700 uppercase tracking-wider mb-3">
+                                <i data-lucide="briefcase" class="w-4 h-4"></i>
+                                <span>現職 Current</span>
+                            </div>
+                            <ul class="space-y-2 text-sm font-bold text-gray-800">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-forest-700 mt-0.5">▪</span>
+                                    <span>龍華科大 數位行銷講師</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-forest-700 mt-0.5">▪</span>
+                                    <span>智策慧 品牌行銷科技顧問</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- 學歷 Education -->
+                        <div class="bg-cream rounded-2xl p-5 border border-gray-200/80">
+                            <div class="flex items-center gap-2 text-xs font-extrabold text-forest-700 uppercase tracking-wider mb-3">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                <span>學歷 Education</span>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-700 font-medium">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-forest-700 mt-0.5">▪</span>
+                                    <span>台大 EMBA 商學組</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-forest-700 mt-0.5">▪</span>
+                                    <span>美國 Arizona State University 互動多媒體設計</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-forest-700 mt-0.5">▪</span>
+                                    <span>北科大 工業設計</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 右欄：產業經歷與專家授課資歷 -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <!-- 經歷 Experience -->
+                        <div class="bg-cream rounded-2xl p-6 sm:p-7 border border-gray-200/80">
+                            <div class="flex items-center gap-2 text-xs font-extrabold text-forest-700 uppercase tracking-wider mb-4">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span>經歷 Experience</span>
+                            </div>
+                            <div class="space-y-3 text-sm sm:text-base text-gray-800">
+                                <div class="p-3.5 rounded-xl bg-white border border-gray-200/80 flex items-start gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-forest-700 mt-2 shrink-0"></span>
+                                    <div class="font-bold text-gray-900">脈動心聯股份有限公司 創辦人暨執行長</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-gray-200/80 flex items-start gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-forest-700 mt-2 shrink-0"></span>
+                                    <div class="font-bold text-gray-900">宏碁集團建碁 AOPEN 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-gray-200/80 flex items-start gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-forest-700 mt-2 shrink-0"></span>
+                                    <div class="font-bold text-gray-900">台灣數位看板多媒體聯盟 (DSMA) 副會長</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 專家授課經歷 -->
+                        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-gray-200">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-2 text-xs font-extrabold text-forest-700 uppercase tracking-wider">
+                                    <i data-lucide="presentation" class="w-4 h-4"></i>
+                                    <span>專家授課與企業內訓經歷</span>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-forest-100 text-forest-800">產學研實戰領航</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-700">
+                                <div class="p-3.5 rounded-xl bg-cream/80 border border-gray-100 flex items-start gap-2.5">
+                                    <span class="text-forest-700 font-black">▪</span>
+                                    <span>CPC 生產力中心 經營管理顧問師班 / 中小企業成長創價能量 講師</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-cream/80 border border-gray-100 flex items-start gap-2.5">
+                                    <span class="text-forest-700 font-black">▪</span>
+                                    <span>台大 EMBA / 長榮 EMBA / 北科大 / 政大 / 世新 業師</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-cream/80 border border-gray-100 flex items-start gap-2.5">
+                                    <span class="text-forest-700 font-black">▪</span>
+                                    <span>2021 MarTech 行銷科技行銷長認證班 講師</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-cream/80 border border-gray-100 flex items-start gap-2.5">
+                                    <span class="text-forest-700 font-black">▪</span>
+                                    <span>2021 / 2024 / 2025 T大使與產業尖兵 講師</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-forest-100/50 border border-forest-700/15 flex items-start gap-2.5">
+                                    <span class="text-forest-700 font-black">▪</span>
+                                    <span class="font-medium text-gray-900">2025-2026 新光人壽 AI 工具應用 / AI指導員 企業內訓講師</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-forest-100/50 border border-forest-700/15 flex items-start gap-2.5">
+                                    <span class="text-forest-700 font-black">▪</span>
+                                    <span class="font-medium text-gray-900">2026 英業達 流程改造與AI協作 企業內訓講師</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-forest-100/50 border border-forest-700/15 flex items-start gap-2.5">
+                                    <span class="text-forest-700 font-black">▪</span>
+                                    <span class="font-medium text-gray-900">2026 聯經數位 / 阿聰師 / 六角國際 AI商業應用 企業內訓講師</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-forest-100/50 border border-forest-700/15 flex items-start gap-2.5">
+                                    <span class="text-forest-700 font-black">▪</span>
+                                    <span class="font-medium text-gray-900">2026 國軍軍官管理課程 培訓講師</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-forest-100/50 border border-forest-700/15 flex items-start gap-2.5 md:col-span-2">
+                                    <span class="text-forest-700 font-black">▪</span>
+                                    <span class="font-medium text-gray-900">2026 公寓大廈管理商業同業公會 AI產業應用 企業講師</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER: 版權宣言
+    ====================================================================== -->
+    <footer class="bg-forest-950 text-gray-300 border-t border-forest-800 py-8 pb-24 sm:pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+                     alt="TONY STUDIO LOGO"
+                     onerror="this.src='https://placehold.co/60x60/0F2922/D4F26E?text=TS'"
+                     class="w-7 h-7 object-contain">
+                <span class="font-bold text-white tracking-wide">TONY STUDIO</span>
+                <span class="text-gray-500">|</span>
+                <span class="text-limeAccent font-medium">Human Insight, AI Amplified.</span>
+            </div>
+            <p class="text-center sm:text-right text-gray-300 font-medium">
+                © 2026 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 右下角浮動助理按鈕 (還原附件右下角 TONY 老師 AI 助理膠囊) -->
+    <button onclick="openSimulatorModal()" class="fixed bottom-5 right-5 z-30 flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-forest-950 text-white shadow-2xl border border-forest-700/60 hover:scale-105 transition">
+        <div class="w-9 h-9 rounded-full bg-forest-800 flex items-center justify-center overflow-hidden p-1 border border-limeAccent/40">
+            <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+                 alt="TONY AI"
+                 onerror="this.src='https://placehold.co/60x60/0F2922/D4F26E?text=TONY'"
+                 class="w-full h-full object-contain">
+        </div>
+        <div class="text-left">
+            <div class="text-xs font-extrabold text-white leading-tight">TONY 策略診斷工具</div>
+            <div class="text-[10px] text-limeAccent flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-limeAccent animate-ping"></span>
+                點擊進行三點評估與 ROI 試算
+            </div>
+        </div>
+    </button>
+
+    <!-- =====================================================================
+         MODAL 1: Mermaid 流程圖全螢幕放大與縮放檢視器
+    ====================================================================== -->
+    <div id="mermaid-zoom-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between gap-4">
+                <div>
+                    <span class="text-[10px] font-bold text-limeAccent uppercase tracking-wider">INTERACTIVE DIAGRAM VIEWER</span>
+                    <h3 id="zoom-modal-title" class="text-base sm:text-lg font-bold">流程圖放大檢視</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="adjustZoom(-0.2)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold" title="縮小">－ 縮小</button>
+                    <span id="zoom-level-text" class="text-xs font-mono px-2">120%</span>
+                    <button onclick="adjustZoom(0.2)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold" title="放大">＋ 放大</button>
+                    <button onclick="closeMermaidZoom()" class="ml-2 p-2 rounded-lg bg-rose-500/20 hover:bg-rose-500 text-white transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-auto p-8 bg-cream flex items-center justify-center">
+                <div id="zoom-modal-canvas" class="transition-transform duration-200 origin-center bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <!-- 動態複製 SVG 進入此區 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: 互動式「痛點・終點・底線」評估與 ROI 試算器
+    ====================================================================== -->
+    <div id="simulator-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="px-6 py-5 bg-forest-900 text-white flex items-center justify-between sticky top-0 z-10">
+                <div>
+                    <span class="text-[10px] font-bold text-limeAccent uppercase">TONY AI DECISION & ROI SIMULATOR</span>
+                    <h3 class="text-lg font-bold">企業 AI 場景導入決策與 ROI 試算器</h3>
+                </div>
+                <button onclick="closeSimulatorModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- 第一部分：三點思維檢核 -->
+                <div class="bg-cream p-5 rounded-2xl border border-gray-200">
+                    <h4 class="font-bold text-gray-900 text-sm mb-3">1. TONY AI 導入三點思維檢核</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">商業價值強度（痛點與終點明確度）</label>
+                            <select id="sim-value" onchange="evaluateDecision()" class="w-full p-2.5 rounded-xl border border-gray-300 bg-white font-medium">
+                                <option value="high">高價值（高頻痛點、可量化轉換或省時）</option>
+                                <option value="low">低價值（低頻作業、效益難以衡量）</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">底線可控程度（隱私、機密、法遵與人工覆核）</label>
+                            <select id="sim-control" onchange="evaluateDecision()" class="w-full p-2.5 rounded-xl border border-gray-300 bg-white font-medium">
+                                <option value="controlled">可控（已建立權限隔離與人工審核）</option>
+                                <option value="uncontrolled">未控（涉及機密/個資且尚無防護）</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="sim-decision-result" class="mt-4 p-4 rounded-xl bg-forest-900 text-white text-sm">
+                        <!-- 動態顯示建議行動 -->
+                    </div>
+                </div>
+
+                <!-- 第二部分：完整成本 ROI 計算機 (第13頁公式) -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                    <h4 class="font-bold text-gray-900 text-sm mb-1">2. 嚴謹 ROI 試算（含審核與維護完整成本）</h4>
+                    <p class="text-xs text-gray-500 mb-4">公式：ROI = (可歸因效益 − 完整成本) / 完整成本</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">預估季度可歸因效益（萬元）</label>
+                            <input type="number" id="roi-benefit" value="60" min="0" oninput="calcROI()" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">完整導入與治理成本（萬元，含模型/審核/維護）</label>
+                            <input type="number" id="roi-cost" value="25" min="1" oninput="calcROI()" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm font-bold">
+                        </div>
+                    </div>
+                    <div class="mt-4 p-4 rounded-xl bg-forest-100/70 flex items-center justify-between">
+                        <span class="text-xs font-bold text-forest-900">試算淨效益與投資報酬率：</span>
+                        <span id="roi-output" class="text-lg font-black text-forest-800">淨效益 +35 萬元 ｜ ROI 140%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: TONY 核心金句檢索與複製卡
+    ====================================================================== -->
+    <div id="quote-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold text-limeAccent uppercase">QUOTATION INDEX • 楊文澤 (TONY老師)</span>
+                    <h3 class="text-lg font-bold">白皮書核心金句索引（點擊即可複製）</h3>
+                </div>
+                <button onclick="closeQuoteModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-3 bg-cream" id="modal-quotes-list">
+                <!-- 由 JS 渲染 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 複製提示訊息框 (絕不使用 alert) -->
+    <div id="toast-msg" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-forest-950 text-limeAccent text-xs font-bold shadow-xl border border-limeAccent/30">
+        已複製金句至剪貼簿！
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT 邏輯：圖表、Mermaid 初始化、互動診斷與試算
+    ====================================================================== -->
+    <script>
+        // 1. 初始化 Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                fontFamily: '"Inter", "Noto Sans TC", sans-serif',
+                fontSize: '14px',
+                primaryColor: '#E2F1EE',
+                primaryTextColor: '#0F2922',
+                primaryBorderColor: '#1D6F63',
+                lineColor: '#1D6F63',
+                secondaryColor: '#F8F7F4',
+                tertiaryColor: '#D4F26E'
+            },
+            flowchart: {
+                curve: 'basis',
+                padding: 18,
+                useMaxWidth: true
+            }
+        });
+
+        // 2. 初始化 Lucide Icons
+        lucide.createIcons();
+
+        // 3. 雙層問題診斷互動資料 (第4頁：產銷人發財 × 人機料法環)
+        const diagnosisData = {
+            prod: {
+                title: '產｜生產與營運面向',
+                question: '核心經營追問：交期、品質、供應或產能是否失衡？',
+                wwh: 'What: 紀錄延遲交期或不良率數據 → Why: 追查排程與資訊斷點 → How: 比較流程重整與預測排程方案',
+                factors: [
+                    { tag: '人 (角色能力)', desc: '生管與現場人員對異常交期的應變經驗是否過度依賴資深老師傅？' },
+                    { tag: '機 (設備系統)', desc: 'ERP 與現場機台數據是否即時連通，抑或仍靠人工抄寫？' },
+                    { tag: '料 (物料與資料)', desc: 'BOM 表、庫存與供應商交期資料是否準確且具備單一事實來源？' },
+                    { tag: '法 (流程規則)', desc: '緊急插單與品質異常是否有明確的標準處置規則？' },
+                    { tag: '環 (情境環境)', desc: '季節性波動或供應鏈斷鏈風險是否納入預警情境？' }
+                ]
+            },
+            sales: {
+                title: '銷｜行銷與業務面向',
+                question: '核心經營追問：顧客需求、產品定位或成交瓶頸在哪？',
+                wwh: 'What: 盤點詢價回覆時間與轉換漏斗 → Why: 找出溝通斷層 → How: 建立品牌 SSOT 與業務回覆 Skill',
+                factors: [
+                    { tag: '人 (角色能力)', desc: '業務團隊面對海外或專業詢價時，產品價值闡述能力是否參差不齊？' },
+                    { tag: '機 (設備系統)', desc: 'CRM 與外部 AI 搜尋入口（GEO）是否能正確抓取品牌規格？' },
+                    { tag: '料 (物料與資料)', desc: '產品賣點、FAQ、客戶見證與價格版本是否分散在個人電腦中？' },
+                    { tag: '法 (流程規則)', desc: '報價審核與機密底線（底價/成本隔離）是否有明確控管規則？' },
+                    { tag: '環 (情境環境)', desc: '不同國家市場（如星、日）的購買動機與送禮/自用情境是否已驗證？' }
+                ]
+            },
+            hr: {
+                title: '人｜組織與人才面向',
+                question: '核心經營追問：能力缺口、交接或跨部門協作是否造成損失？',
+                wwh: 'What: 統計新人上手週期與返工工時 → Why: 隱性知識未結構化 → How: 將個人經驗封裝為組織 Skill',
+                factors: [
+                    { tag: '人 (角色能力)', desc: '員工是否僅停留在 L1 Chat 個人摸索，缺乏結構化提問與驗收能力？' },
+                    { tag: '機 (設備系統)', desc: '組織內部是否具備安全的 AI 協作與知識檢索環境（Harness）？' },
+                    { tag: '料 (物料與資料)', desc: '過往成功專案與失敗教訓是否沉澱為可檢索的案例庫？' },
+                    { tag: '法 (流程規則)', desc: '工作方法是否有明確的擁有者、版本號、輸入輸出規格與合格標準？' },
+                    { tag: '環 (情境環境)', desc: '組織文化是否鼓勵釋放工時後的深度顧客訪談與創新實驗？' }
+                ]
+            },
+            rd: {
+                title: '發｜研發與創新面向',
+                question: '核心經營追問：研發重工、市場驗證速度或創新是否不足？',
+                wwh: 'What: 追蹤設計變更次數與上市週期 → Why: 前期需求假設未經市場測試 → How: AI 加速假設生成 + 小規模市場實測',
+                factors: [
+                    { tag: '人 (角色能力)', desc: '研發與企劃人員是否能運用 AI 進行跨領域方案探索與專利文獻梳理？' },
+                    { tag: '機 (設備系統)', desc: '模擬測試與原型驗證工具是否能快速迭代？' },
+                    { tag: '料 (物料與資料)', desc: '第一線客服回饋與售後維修數據是否有效回流至研發端？' },
+                    { tag: '法 (流程規則)', desc: '從概念發想到小規模驗證（MVP）是否有明確的階段停損門檻？' },
+                    { tag: '環 (情境環境)', desc: '是否過度依賴歷史統計數據，而忽略消費者真實的使用場景變化？' }
+                ]
+            },
+            fin: {
+                title: '財｜財務與風控面向',
+                question: '核心經營追問：成本、毛利、現金流哪一項最迫切？',
+                wwh: 'What: 拆解各項作業完整成本與毛利結構 → Why: 隱性返工與風險成本過高 → How: 設定底線門檻與完整 ROI 追蹤',
+                factors: [
+                    { tag: '人 (角色能力)', desc: '管理層是否誤將「帳面節省工時」直接等同於現金收益？' },
+                    { tag: '機 (設備系統)', desc: 'AI 模型調用、資安監控與權限稽核系統的成本是否完整納入預算？' },
+                    { tag: '料 (物料與資料)', desc: '敏感財務數據、客戶個資與成本底價是否與外部模型嚴格隔離？' },
+                    { tag: '法 (流程規則)', desc: '高風險財務或法遵決策是否設有「人工最終覆核」與「異常停止機制」？' },
+                    { tag: '環 (情境環境)', desc: '評估專案效益時，是否已排除季節性波動與短期促銷的干擾因素？' }
+                ]
+            }
+        };
+
+        function selectDimension(key) {
+            // 更新按鈕樣式
+            document.querySelectorAll('.dim-btn').forEach(btn => {
+                if (btn.dataset.dim === key) {
+                    btn.className = 'dim-btn active p-4 rounded-2xl border-2 border-forest-900 bg-forest-900 text-white text-left transition shadow-sm';
+                    btn.querySelector('div:first-child').className = 'text-xs font-bold text-limeAccent';
+                    btn.querySelector('div:last-child').className = 'text-xs text-gray-300 mt-1';
+                } else {
+                    btn.className = 'dim-btn p-4 rounded-2xl border border-gray-200 bg-cream text-gray-800 hover:border-forest-700 text-left transition';
+                    btn.querySelector('div:first-child').className = 'text-xs font-bold text-forest-700';
+                    btn.querySelector('div:last-child').className = 'text-xs text-gray-500 mt-1';
+                }
+            });
+
+            const item = diagnosisData[key];
+            const container = document.getElementById('dimension-detail');
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 mb-4 border-b border-gray-200">
+                    <div>
+                        <h4 class="text-lg font-black text-forest-900">${item.title}</h4>
+                        <p class="text-sm font-bold text-forest-700 mt-0.5">${item.question}</p>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-gray-700">
+                        ${item.wwh}
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    ${item.factors.map(f => `
+                        <div class="bg-white p-4 rounded-xl border border-gray-200/80 shadow-xs">
+                            <div class="text-xs font-black text-forest-800 mb-1.5">${f.tag}</div>
+                            <p class="text-xs text-gray-600 leading-relaxed">${f.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // 4. 12 則 TONY 核心金句資料 (第15頁)
+        const tonyQuotes = [
+            "當解決問題變得愈來愈容易，發現問題就變得愈來愈重要。",
+            "不要先問 AI 能做什麼，而要問自己為什麼還這樣做。",
+            "痛點決定起點，終點決定方向，底線決定邊界。",
+            "不要只是用新的科技做舊的事情，更要思考能不能做以前做不到的事情。",
+            "節省時間是 AI 的成果之一，如何運用被釋放的時間才是管理的智慧。",
+            "AI 可以幫你贏得一場比賽，但人間智慧要讓企業有能力繼續參賽。",
+            "AI 是消費者的代理人，卻可能成為品牌的代言者。",
+            "讓 AI 理解你、讓 AI 信任你、讓 AI 推薦你。",
+            "真正的國際化，不只是讓世界認識你，更是有能力理解不同的世界。",
+            "讓 AI 理解你的品牌，讓你的品牌更理解人。",
+            "人工智能是能力，人間智慧才是方向。",
+            "Human Insight, AI Amplified."
+        ];
+
+        function renderQuotes() {
+            const grid = document.getElementById('quotes-grid');
+            const modalList = document.getElementById('modal-quotes-list');
+
+            grid.innerHTML = tonyQuotes.map((q, idx) => `
+                <div onclick="copyQuoteText('${q.replace(/'/g, "\\'")}')" class="cursor-pointer group bg-white p-5 rounded-2xl border border-gray-200/90 hover:border-forest-700 shadow-card transition flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black text-forest-700">${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="text-[11px] text-gray-400 group-hover:text-forest-700 flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3 h-3"></i> 點擊複製
+                        </span>
+                    </div>
+                    <p class="text-sm font-bold text-gray-900 leading-relaxed">${q}</p>
+                </div>
+            `).join('');
+
+            modalList.innerHTML = tonyQuotes.map((q, idx) => `
+                <div onclick="copyQuoteText('${q.replace(/'/g, "\\'")}')" class="cursor-pointer bg-white p-4 rounded-2xl border border-gray-200 hover:border-forest-700 flex items-center justify-between gap-4 transition">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-forest-900 text-limeAccent text-xs font-black flex items-center justify-center shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="text-sm font-bold text-gray-900">${q}</span>
+                    </div>
+                    <span class="text-xs font-semibold text-forest-700 shrink-0">複製</span>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function copyQuoteText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = `「${text}」—— 楊文澤 (TONY老師)《AI 代理時代的企業轉型與品牌成長》`;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const toast = document.getElementById('toast-msg');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+
+        // 5. 工時再投資試算器 (第6頁)
+        function updateTimeCalc() {
+            const orig = parseInt(document.getElementById('slider-orig').value);
+            let ai = parseInt(document.getElementById('slider-ai').value);
+            const audit = parseInt(document.getElementById('slider-audit').value);
+
+            if (ai >= orig) {
+                ai = orig - 1;
+                document.getElementById('slider-ai').value = ai;
+            }
+
+            document.getElementById('val-orig').textContent = orig;
+            document.getElementById('val-ai').textContent = ai;
+            document.getElementById('val-audit').textContent = audit;
+
+            const grossSaved = orig - ai;
+            const grossPct = Math.round((grossSaved / orig) * 100);
+            const netSaved = Math.max(0, grossSaved - audit);
+
+            document.getElementById('res-gross').textContent = `${grossPct}% (${grossSaved}h)`;
+            document.getElementById('res-net').textContent = `${netSaved} 小時 / 週`;
+        }
+
+        // 6. 互動決策與 ROI 試算 Modal
+        function evaluateDecision() {
+            const val = document.getElementById('sim-value').value;
+            const ctrl = document.getElementById('sim-control').value;
+            const box = document.getElementById('sim-decision-result');
+
+            if (val === 'high' && ctrl === 'controlled') {
+                box.innerHTML = `<span class="text-limeAccent font-black">建議行動：【優先驗證】</span><br><span class="text-xs text-gray-200">符合高商業價值且通過底線門檻，建議立即建立試行 Skill 並設定 30-60 天驗收指標。</span>`;
+            } else if (val === 'high' && ctrl === 'uncontrolled') {
+                box.innerHTML = `<span class="text-amber-300 font-black">建議行動：【先建立控制（治理先行）】</span><br><span class="text-xs text-gray-200">高風險場景值得優先治理，但不可直接上線。須先完成資料脫敏、權限隔離與人工審核機制。</span>`;
+            } else if (val === 'low' && ctrl === 'controlled') {
+                box.innerHTML = `<span class="text-sky-300 font-black">建議行動：【練兵或延後】</span><br><span class="text-xs text-gray-200">風險低但商業價值有限，可作為團隊熟悉工具的輔助練習，不建議投入核心資源。</span>`;
+            } else {
+                box.innerHTML = `<span class="text-rose-300 font-black">建議行動：【暫緩執行】</span><br><span class="text-xs text-gray-200">低價值且風險未控，應立即暫緩，避免產生品牌聲譽或合規風險。</span>`;
+            }
+        }
+
+        function calcROI() {
+            const benefit = parseFloat(document.getElementById('roi-benefit').value) || 0;
+            const cost = parseFloat(document.getElementById('roi-cost').value) || 1;
+            const net = benefit - cost;
+            const roi = Math.round((net / cost) * 100);
+            const sign = net >= 0 ? '+' : '';
+            document.getElementById('roi-output').textContent = `淨效益 ${sign}${net} 萬元 ｜ ROI ${roi}%`;
+        }
+
+        // 7. Mermaid 放大檢視器邏輯
+        let currentZoom = 1.2;
+        function openMermaidZoom(wrapperId, title) {
+            const wrapper = document.getElementById(wrapperId);
+            const svg = wrapper.querySelector('svg');
+            if (!svg) return;
+
+            document.getElementById('zoom-modal-title').textContent = title;
+            const canvas = document.getElementById('zoom-modal-canvas');
+            canvas.innerHTML = '';
+            const clonedSvg = svg.cloneNode(true);
+            clonedSvg.style.maxWidth = 'none';
+            clonedSvg.style.width = '820px';
+            clonedSvg.style.height = 'auto';
+            canvas.appendChild(clonedSvg);
+
+            currentZoom = 1.15;
+            applyZoom();
+            document.getElementById('mermaid-zoom-modal').classList.remove('hidden');
+        }
+
+        function adjustZoom(delta) {
+            currentZoom = Math.min(2.2, Math.max(0.6, +(currentZoom + delta).toFixed(2)));
+            applyZoom();
+        }
+
+        function applyZoom() {
+            document.getElementById('zoom-modal-canvas').style.transform = `scale(${currentZoom})`;
+            document.getElementById('zoom-level-text').textContent = `${Math.round(currentZoom * 100)}%`;
+        }
+
+        function closeMermaidZoom() {
+            document.getElementById('mermaid-zoom-modal').classList.add('hidden');
+        }
+
+        function openSimulatorModal() {
+            evaluateDecision();
+            calcROI();
+            document.getElementById('simulator-modal').classList.remove('hidden');
+        }
+        function closeSimulatorModal() {
+            document.getElementById('simulator-modal').classList.add('hidden');
+        }
+
+        function openQuoteModal() {
+            document.getElementById('quote-modal').classList.remove('hidden');
+        }
+        function closeQuoteModal() {
+            document.getElementById('quote-modal').classList.add('hidden');
+        }
+
+        // 8. 初始化 Chart.js 互動數據圖表
+        window.addEventListener('DOMContentLoaded', () => {
+            selectDimension('prod');
+            renderQuotes();
+
+            // 圖 2：Pew Research 搜尋連結點擊率長條圖
+            const pewCtx = document.getElementById('pewSearchChart').getContext('2d');
+            new Chart(pewCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['無 AI 摘要 (No AI Summary)', '有 AI 摘要 (With AI Summary)'],
+                    datasets: [{
+                        label: '傳統搜尋結果連結點擊率 (%)',
+                        data: [15, 8],
+                        backgroundColor: ['#0F2922', '#1D6F63'],
+                        borderRadius: 12,
+                        barThickness: 56
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `點擊率：${ctx.raw}%（差異 7 個百分點）`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 20,
+                            ticks: { callback: v => v + '%' },
+                            grid: { color: '#F1F5F9' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // 圖 10B：衡量儀表板（基準 vs 目標）對比圖
+            const kpiCtx = document.getElementById('kpiBenchmarkChart').getContext('2d');
+            new Chart(kpiCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['一次審核合格率', '品牌事實正確率', '適切推薦率', '可追溯引用率'],
+                    datasets: [
+                        {
+                            label: '導入前基準 (%)',
+                            data: [80, 60, 20, 30],
+                            backgroundColor: '#CBD5E1',
+                            borderRadius: 6
+                        },
+                        {
+                            label: '90天驗證目標 (%)',
+                            data: [95, 85, 35, 60],
+                            backgroundColor: '#1D6F63',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.dataset.label}：${ctx.raw}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { callback: v => v + '%' },
+                            grid: { color: '#F1F5F9' }
+                        },
+                        y: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
